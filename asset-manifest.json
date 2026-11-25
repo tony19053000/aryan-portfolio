@@ -1,0 +1,621 @@
+[
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/CRED_logo.png",
+    "path": "assets/CRED_logo.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 5245
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/VISA_logo.png",
+    "path": "assets/VISA_logo.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 54379
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/badges/tm-electric.png",
+    "path": "assets/pokemon/badges/tm-electric.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 339
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/badges/tm-fire.png",
+    "path": "assets/pokemon/badges/tm-fire.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 375
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/badges/tm-grass.png",
+    "path": "assets/pokemon/badges/tm-grass.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 374
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/badges/tm-water.png",
+    "path": "assets/pokemon/badges/tm-water.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 372
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/alakazam.mp3",
+    "path": "assets/pokemon/cries/alakazam.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 11832
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/arcanine.mp3",
+    "path": "assets/pokemon/cries/arcanine.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 7857
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/blastoise.mp3",
+    "path": "assets/pokemon/cries/blastoise.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 8663
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/blaziken.mp3",
+    "path": "assets/pokemon/cries/blaziken.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 13608
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/chandelure.mp3",
+    "path": "assets/pokemon/cries/chandelure.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 16228
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/dragonite.mp3",
+    "path": "assets/pokemon/cries/dragonite.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 8400
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/genesect.mp3",
+    "path": "assets/pokemon/cries/genesect.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 8880
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/kyogre.mp3",
+    "path": "assets/pokemon/cries/kyogre.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 12240
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/lapras.mp3",
+    "path": "assets/pokemon/cries/lapras.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 6660
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/lucario.mp3",
+    "path": "assets/pokemon/cries/lucario.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 5308
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/magneton.mp3",
+    "path": "assets/pokemon/cries/magneton.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 10464
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/metagross.mp3",
+    "path": "assets/pokemon/cries/metagross.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 13968
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/mewtwo.mp3",
+    "path": "assets/pokemon/cries/mewtwo.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 12281
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/noctowl.mp3",
+    "path": "assets/pokemon/cries/noctowl.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 8194
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/pikachu.mp3",
+    "path": "assets/pokemon/cries/pikachu.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 7080
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/porygon.mp3",
+    "path": "assets/pokemon/cries/porygon.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 9504
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/rayquaza.mp3",
+    "path": "assets/pokemon/cries/rayquaza.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 11376
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/scizor.mp3",
+    "path": "assets/pokemon/cries/scizor.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 8952
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/togekiss.mp3",
+    "path": "assets/pokemon/cries/togekiss.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 14851
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/cries/tyranitar.mp3",
+    "path": "assets/pokemon/cries/tyranitar.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 9312
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/items/escape-rope.png",
+    "path": "assets/pokemon/items/escape-rope.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 246
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/items/everstone.png",
+    "path": "assets/pokemon/items/everstone.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 250
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/items/exp-share.png",
+    "path": "assets/pokemon/items/exp-share.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 339
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/items/great-ball.png",
+    "path": "assets/pokemon/items/great-ball.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 301
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/items/master-ball.png",
+    "path": "assets/pokemon/items/master-ball.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 298
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/items/poke-ball.png",
+    "path": "assets/pokemon/items/poke-ball.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 256
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/items/rare-candy.png",
+    "path": "assets/pokemon/items/rare-candy.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 272
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/items/sun-stone.png",
+    "path": "assets/pokemon/items/sun-stone.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 304
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/items/thunder-stone.png",
+    "path": "assets/pokemon/items/thunder-stone.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 298
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/items/ultra-ball.png",
+    "path": "assets/pokemon/items/ultra-ball.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 287
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/pokemonlittleroottown.mp3",
+    "path": "assets/pokemon/pokemonlittleroottown.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 3378372
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sfx/button-hover.mp3",
+    "path": "assets/pokemon/sfx/button-hover.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 44274
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sfx/level-up.mp3",
+    "path": "assets/pokemon/sfx/level-up.mp3",
+    "status": 200,
+    "type": "audio/mpeg",
+    "bytes": 172915
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/131.gif",
+    "path": "assets/pokemon/sprites/131.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 27308
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/137.gif",
+    "path": "assets/pokemon/sprites/137.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 13290
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/149.gif",
+    "path": "assets/pokemon/sprites/149.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 52880
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/150.gif",
+    "path": "assets/pokemon/sprites/150.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 46133
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/164.gif",
+    "path": "assets/pokemon/sprites/164.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 24099
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/212.gif",
+    "path": "assets/pokemon/sprites/212.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 50218
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/248.gif",
+    "path": "assets/pokemon/sprites/248.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 40437
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/25.gif",
+    "path": "assets/pokemon/sprites/25.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 23958
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/257.gif",
+    "path": "assets/pokemon/sprites/257.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 46022
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/376.gif",
+    "path": "assets/pokemon/sprites/376.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 42580
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/382.gif",
+    "path": "assets/pokemon/sprites/382.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 171856
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/384.gif",
+    "path": "assets/pokemon/sprites/384.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 65699
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/448.gif",
+    "path": "assets/pokemon/sprites/448.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 43607
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/468.gif",
+    "path": "assets/pokemon/sprites/468.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 28479
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/59.gif",
+    "path": "assets/pokemon/sprites/59.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 36037
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/609.gif",
+    "path": "assets/pokemon/sprites/609.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 66253
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/649.gif",
+    "path": "assets/pokemon/sprites/649.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 70437
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/65.gif",
+    "path": "assets/pokemon/sprites/65.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 57961
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/82.gif",
+    "path": "assets/pokemon/sprites/82.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 63029
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/pokemon/sprites/9.gif",
+    "path": "assets/pokemon/sprites/9.gif",
+    "status": 200,
+    "type": "image/gif",
+    "bytes": 121970
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/projects/dentai-ai.png",
+    "path": "assets/projects/dentai-ai.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 212464
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/projects/fdcare.png",
+    "path": "assets/projects/fdcare.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 193339
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/projects/findit.png",
+    "path": "assets/projects/findit.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 442491
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/projects/geminiClone.png",
+    "path": "assets/projects/geminiClone.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 149480
+  },
+  {
+    "url": "https://portfolio-weld-seven-xh657n44zn.vercel.app/projects/thrifteast.png",
+    "path": "assets/projects/thrifteast.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 1624405
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/cabinsketch/v23/QGY2z_kZZAGCONcK2A4bGOj0I_1Y5tjz.woff2",
+    "path": "assets/fonts/QGY2z_kZZAGCONcK2A4bGOj0I_1Y5tjz.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 135376
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/cabinsketch/v23/QGYpz_kZZAGCONcK2A4bGOj8mNhN.woff2",
+    "path": "assets/fonts/QGYpz_kZZAGCONcK2A4bGOj8mNhN.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 78908
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2",
+    "path": "assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 18748
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "path": "assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 48256
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2",
+    "path": "assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 18996
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+    "path": "assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 85068
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2",
+    "path": "assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 25960
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2",
+    "path": "assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 11232
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+    "path": "assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 10252
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtq.woff2",
+    "path": "assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 32292
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJuktqQ4E.woff2",
+    "path": "assets/fonts/QGYvz_MVcBeNP4NJuktqQ4E.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 14808
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+    "path": "assets/fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 27348
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yyygA.woff2",
+    "path": "assets/fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yyygA.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 21728
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko50yyygA.woff2",
+    "path": "assets/fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko50yyygA.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 8352
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko70yyygA.woff2",
+    "path": "assets/fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko70yyygA.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 1716
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nRivN04w.woff2",
+    "path": "assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nRivN04w.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 6864
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nVivM.woff2",
+    "path": "assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nVivM.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 12512
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nWivN04w.woff2",
+    "path": "assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nWivN04w.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 6592
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nYivN04w.woff2",
+    "path": "assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nYivN04w.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 6704
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nbivN04w.woff2",
+    "path": "assets/fonts/e3t4euO8T-267oIAQAu6jDQyK3nbivN04w.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 9856
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/quicksand/v37/6xKtdSZaM9iE8KbpRA_hJFQNcOM.woff2",
+    "path": "assets/fonts/6xKtdSZaM9iE8KbpRA_hJFQNcOM.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 8840
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/quicksand/v37/6xKtdSZaM9iE8KbpRA_hJVQNcOM.woff2",
+    "path": "assets/fonts/6xKtdSZaM9iE8KbpRA_hJVQNcOM.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 26616
+  },
+  {
+    "url": "https://fonts.gstatic.com/s/quicksand/v37/6xKtdSZaM9iE8KbpRA_hK1QN.woff2",
+    "path": "assets/fonts/6xKtdSZaM9iE8KbpRA_hK1QN.woff2",
+    "status": 200,
+    "type": "font/woff2",
+    "bytes": 28244
+  },
+  {
+    "path": "assets/avatar.svg",
+    "source": "Locally created AK initials avatar; original profile photo intentionally excluded",
+    "bytes": 718
+  },
+  {
+    "path": "assets/fonts.css",
+    "source": "Google Fonts CSS with fully local URLs",
+    "bytes": 8154
+  }
+]
