@@ -25,7 +25,7 @@
   const registry=window.ALIEN_SPRITES||{};const media=matchMedia('(prefers-reduced-motion: reduce)');const instances=[];let stopped=false,animation;
   const draw=(instance,frame)=>{
    const {canvas,prepared}=instance;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,canvas.width,canvas.height);
-   const [x,y,w,h]=prepared.frames[frame];const scale=Math.min((canvas.width-20)/prepared.maxWidth,(canvas.height-20)/prepared.maxHeight);
+   const [x,y,w,h]=prepared.frames[frame];const scale=Math.min((canvas.width-20)/prepared.maxWidth,(canvas.height-20)/prepared.maxHeight)*(instance.spec.scale||1);
    const dw=Math.round(w*scale),dh=Math.round(h*scale);ctx.drawImage(prepared.sheet,x,y,w,h,Math.round((canvas.width-dw)/2),Math.round((canvas.height-dh)/2),dw,dh);canvas.dataset.frame=String(frame);
   };
   const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const entry of entries){const instance=instances.find(i=>i.canvas===entry.target);if(instance)instance.visible=entry.isIntersecting;}},{rootMargin:'100px'}):null;

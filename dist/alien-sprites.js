@@ -159,7 +159,8 @@ window.ALIEN_SPRITES = {
       128
     ],
     "source": "https://spritedatabase.net/file/591",
-    "credit": "1-Up Cheatachu / Ben 10: Battle Ready"
+    "credit": "1-Up Cheatachu / Ben 10: Battle Ready",
+    "scale": 0.48
   },
   "stinkfly": {
     "key": "stinkfly",
@@ -1390,25 +1391,7 @@ window.ALIEN_SPRITES = {
         128
       ],
       [
-        288,
         0,
-        144,
-        128
-      ],
-      [
-        432,
-        0,
-        144,
-        128
-      ],
-      [
-        576,
-        0,
-        144,
-        128
-      ],
-      [
-        720,
         0,
         144,
         128
@@ -1420,7 +1403,7 @@ window.ALIEN_SPRITES = {
         128
       ]
     ],
-    "ms": 150,
+    "ms": 200,
     "background": null,
     "source": "https://www.deviantart.com/regulardor8go/art/ShockSquatch-717950285",
     "credit": "Shocksquatch pixel sprite sheet by regularDor8go; Ben 10 \u00a9 Cartoon Network"
