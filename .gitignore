@@ -3,3 +3,5 @@ qa-*.json
 *.tar.gz
 node_modules/
 .DS_Store
+
+qa-*.html
