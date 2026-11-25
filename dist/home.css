@@ -1,0 +1,31 @@
+/* Selection page — Ben 10 / Omnitrix direction. */
+.home-container{background:#070b08}
+.home-container .mesh-gradient{background:#090d0b}
+.home-container .mesh-red{background:#a4bfa6;opacity:.10}
+.home-container .mesh-blue{background:#57a51b;opacity:.29;top:14%;right:4%}
+.home-container .mesh-purple{background:#70e000;opacity:.17;bottom:-23%;right:-12%}
+.home-container .noise-overlay{opacity:.11}
+.home-container .selection-subtitle{color:#d6e0d5;opacity:.8}
+.home-container .realm-identity{color:#b8c4b5}
+.home-container .home-note{color:#9fac9a}
+.home-container .option-btn{position:relative;overflow:hidden}
+.home-container .option-btn[data-theme=minimal]{background:#ffffff06}
+.home-container .omnitrix-option{border-color:#9aef3d45;background:linear-gradient(125deg,#172019ce,#12200cc9);box-shadow:inset 0 0 35px #83f50005}
+.home-container .omnitrix-option::before{content:"";position:absolute;inset:-100px -80px -100px auto;width:280px;border:1px solid #9aef3d0d;border-radius:50%;box-shadow:0 0 0 28px #9aef3d04,0 0 0 56px #9aef3d03;pointer-events:none;transition:transform .6s ease}
+.home-container .omnitrix-brand{display:flex;align-items:center;justify-content:center;gap:20px;position:relative}
+.home-container .omnitrix-emblem{width:66px;height:66px;flex:none;overflow:visible;filter:drop-shadow(0 0 9px #8af51c25);transition:filter .35s,transform .5s}
+.omnitrix-ring{fill:#181e18;stroke:#a0a99b;stroke-width:5}
+.omnitrix-face{fill:#10170c;stroke:#080d05;stroke-width:2}
+.omnitrix-hourglass{fill:#9aef3d}
+.omnitrix-sides{fill:none;stroke:#606d55;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.home-container .ben10-title{font-size:58px;font-weight:800;letter-spacing:-.045em;white-space:nowrap;color:#f1f6ed;text-transform:lowercase}
+.home-container .ben10-title span{color:#9aef3d}
+.home-container .omnitrix-option .enter-label{color:#b4d798;opacity:.85;transform:none;font-size:11px;letter-spacing:.2em;margin-top:16px;position:relative}
+.home-container .omnitrix-option:hover,.home-container .omnitrix-option:focus-visible{border-color:#a4f644;background:linear-gradient(125deg,#1d2b18,#1a2f0e);box-shadow:0 0 36px #8be82120,inset 0 0 35px #83f50009;outline-color:#9aef3d}
+.home-container .omnitrix-option:hover .omnitrix-emblem,.home-container .omnitrix-option:focus-visible .omnitrix-emblem{filter:drop-shadow(0 0 14px #9aef3d80);transform:rotate(90deg)}
+.home-container .omnitrix-option:hover::before{transform:scale(1.12)}
+.home-container .omnitrix-option:hover .ben10-title{transform:none}
+.home-container .omnitrix-option:hover .enter-label,.home-container .omnitrix-option:focus-visible .enter-label{color:#c9ff9f;opacity:1}
+.home-container .options-grid:has(.omnitrix-option:hover) .option-btn:not(:hover) .option-title{opacity:.5}
+@media(max-width:768px){.home-container .omnitrix-brand{gap:20px}.home-container .omnitrix-emblem{width:64px;height:64px}.home-container .ben10-title{font-size:54px}}
+@media(max-width:400px){.home-container .omnitrix-brand{gap:14px}.home-container .omnitrix-emblem{width:52px;height:52px}.home-container .ben10-title{font-size:46px}.home-container .omnitrix-option .enter-label{font-size:10px}}
