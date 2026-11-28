@@ -228,7 +228,7 @@ export class CurrentOmnitrix3D {
       for(const item of [part,border].filter(Boolean)){
         const vertices=item.geometry.attributes.position;
         for(let i=0;i<vertices.count;i++){
-          const x=vertices.getX(i)*.93,y=vertices.getY(i)*.82+.1435;
+          const x=vertices.getX(i)*.84,y=vertices.getY(i)*.84-.147;
           const bend=.92*Math.pow(Math.abs(y)/2.30,4)+.075*Math.pow(Math.abs(x)/2.60,4);
           vertices.setXYZ(i,x,y,vertices.getZ(i)-bend);
         }
@@ -236,14 +236,13 @@ export class CurrentOmnitrix3D {
       }
       return part;
     };
-    squareCrown(FRONT_PATHS.case,.10,.30,m.black,'Squared armored crown',{bevel:.045,outline:.042});
-    squareCrown(FRONT_PATHS.face,.407,.025,m.gradient,'Square crown charcoal face',{bevel:.012,outline:.015,gradient:[[0,'#66706d'],[.28,'#333b38'],[1,'#141a18']]});
-    FRONT_PATHS.corners.forEach((path,i)=>squareCrown(path,.443,.035,m.gradient,`Crown bevel shoulder ${i+1}`,{bevel:.012,outline:.025,gradient:[[0,'#7e8581'],[.45,'#535c57'],[1,'#242d29']]}));
-    // Outer band extensions remain visible beyond the square crown in top view.
-    for(const sign of [-1,1]){
-      const points=[];for(let i=0;i<=64;i++)points.push(cuffPoint(sign*2.84,i/64*TAU,.018));
-      this.mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points,true),96,.026,6,true),m.stroke,'Band extension panel seam');
-    }
+    // Separate the crown's matte front, gray bevel and dark side wall. The cuff
+    // keeps its existing finish; these subtle tonal steps define the square layer.
+    m.crownEdge=new THREE.MeshStandardMaterial({color:0x1b2420,roughness:.86,metalness:.025});
+    m.crownFinish=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.80,metalness:.035});
+    squareCrown(FRONT_PATHS.case,.10,.30,[m.crownFinish,m.crownEdge],'Squared armored crown',{bevel:.045,outline:.035,gradient:[[0,'#6e7771'],[.24,'#48534b'],[.65,'#303c34'],[1,'#202c24']]});
+    squareCrown(FRONT_PATHS.face,.407,.025,[m.crownFinish,m.crownEdge],'Square crown charcoal face',{bevel:.017,outline:.012,gradient:[[0,'#58635b'],[.25,'#414d44'],[.68,'#303d33'],[1,'#263229']]});
+    FRONT_PATHS.corners.forEach((path,i)=>squareCrown(path,.443,.035,[m.crownFinish,m.crownEdge],`Crown bevel shoulder ${i+1}`,{bevel:.014,outline:.018,gradient:[[0,'#879088'],[.38,'#657166'],[.74,'#48574a'],[1,'#344437']]}));
     // Each ivory lobe is a closed, rounded solid with a broad gently domed top.
     // Its S-shaped centerline and tapered ends follow the outward bend in 2D.
     const ivoryLobe=(sign,side,outline=false)=>{
@@ -280,6 +279,14 @@ export class CurrentOmnitrix3D {
         indices.push(0,j+1,j);const last=rows*(columns+1);indices.push(last,last+j,last+j+1);
       }
       const result=makeSurface(positions,indices,outline?'Ivory lobe dark molded surround':'Rounded ivory cuff lobe',outline?m.stroke:trimMat,outline?null:colors);
+      // Match the approved SVG's projected position without flattening the lobe.
+      const vertices=result.geometry.attributes.position;
+      for(let i=0;i<vertices.count;i++){
+        const y=vertices.getY(i)*.9628-.147;
+        const crownClearance=.44*Math.max(0,1-Math.pow(Math.abs(y)/3.1,4));
+        vertices.setXYZ(i,vertices.getX(i)-sign*.475,y,vertices.getZ(i)+crownClearance);
+      }
+      vertices.needsUpdate=true;result.geometry.computeVertexNormals();
       return result;
     };
     for(const sign of [-1,1])for(const side of [-1,1]){ivoryLobe(sign,side,true);ivoryLobe(sign,side);}
@@ -298,7 +305,7 @@ export class CurrentOmnitrix3D {
     const cap=this.mesh(new THREE.SphereGeometry(.245,40,24),m.green,'Activation green button',activation);
     cap.scale.z=.45;cap.position.z=.25;cap.userData.action='raise';
     this.dial=new THREE.Group();this.dial.name='Raising dial assembly';this.model.add(this.dial);this.dial.position.set(0,0,.75);this.dial.scale.setScalar(.84);this.raiseAmount=0;this.openAmount=0;this.turn=0;this.turnTarget=0;
-    this.cylinder(1.52,.70,-.68,m.darkGray,'Working telescopic piston',this.dial);
+    this.cylinder(1.52,1.18,-1.16,m.darkGray,'Working telescopic piston',this.dial);
     for(const z of [-.61,-.39,-.18])this.ring(1.535,1.46,.045,z,z===-.18?m.silver:m.black,'Piston compression ring',this.dial,.008);
     for(let i=0;i<16;i++){const a=i/16*TAU,p=this.mesh(new THREE.BoxGeometry(.036,.036,.42),m.black,`Piston channel ${i+1}`,this.dial);p.position.set(1.525*Math.cos(a),1.525*Math.sin(a),-.39);}
     this.rotor=new THREE.Group();this.rotor.name='Rotating bezel';this.dial.add(this.rotor);
@@ -376,7 +383,9 @@ export class CurrentOmnitrix3D {
     const r=this.canvas.parentElement.getBoundingClientRect();this.width=r.width;this.height=r.height;this.renderer.setSize(r.width,r.height,false);this.updateCamera();
   }
   updateCamera(){
-    const aspect=this.width/this.height;const extent=Math.max(5.25,4.55/aspect)/this.zoom;
+    const aspect=this.width/this.height;
+    const horizontalFrame=matchMedia('(max-width: 740px)').matches&&this.width<600?3.95:4.55;
+    const extent=Math.max(5.25,horizontalFrame/aspect)/this.zoom;
     // Reserve space above and below for the page caption and camera controls.
     this.camera.left=-extent*aspect;this.camera.right=extent*aspect;this.camera.top=extent+.17;this.camera.bottom=-extent+.17;
     const cp=Math.cos(this.pitch),distance=20;this.camera.position.set(distance*cp*Math.sin(this.yaw),distance*Math.sin(this.pitch),this.target.z+distance*cp*Math.cos(this.yaw));this.camera.lookAt(this.target);if(this.view==='quarter'||this.view==='custom')this.camera.rotateZ(-.4);this.camera.updateProjectionMatrix();
