@@ -1,0 +1,27 @@
+/* Sparse technical line work. These graphics never affect the watch lighting. */
+.pokemon-theme .hm-host{position:relative;isolation:isolate}
+.pokemon-theme .hm-decoration{position:absolute;z-index:-1;inset:-3% -2% -2%;pointer-events:none;user-select:none;transform:translate(var(--hm-x,0px),var(--hm-y,0px));transition:transform 1s cubic-bezier(.2,.65,.3,1)}
+.pokemon-theme .hm-circuit{display:block;width:100%;height:100%;overflow:visible;stroke-linecap:square;stroke-linejoin:bevel}
+.pokemon-theme .hm-circuit path,.pokemon-theme .hm-circuit rect{vector-effect:non-scaling-stroke}
+.pokemon-theme .hm-rails{stroke:#afcd91;stroke-width:1;opacity:.18}
+.pokemon-theme .hm-faint{opacity:.5}
+.pokemon-theme .hm-index{stroke:#b9e98e;stroke-width:1;opacity:.27}
+.pokemon-theme .hm-signal{stroke:#b9f568;stroke-width:1.5;opacity:.45}
+.pokemon-theme .hm-flow{stroke-dasharray:5 95;stroke-dashoffset:5;animation:hm-trace 13s linear infinite;animation-play-state:paused}
+.pokemon-theme .hm-flow-bottom{animation-delay:-6.5s;animation-duration:17s}
+.pokemon-theme .hm-live .hm-flow{animation-play-state:running}
+@keyframes hm-trace{0%{stroke-dashoffset:5;opacity:0}8%,83%{opacity:1}96%,100%{stroke-dashoffset:-100;opacity:0}}
+@media(max-width:800px){.pokemon-theme .hm-decoration{inset:0 -1% 30%}.pokemon-theme .hm-rails{opacity:.12}.pokemon-theme .hm-index{opacity:.2}.pokemon-theme .hm-signal{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.pokemon-theme .hm-decoration{transform:none;transition:none}.pokemon-theme .hm-flow{animation:none;opacity:0}}
+
+/* Scroll scrubbing: no timed ambient loop and no pointer-driven movement. */
+.pokemon-theme .hm-decoration{transform:translateY(var(--hm-scroll-y,0px));transition:none}
+.pokemon-theme .hm-flow{animation:none;stroke-dashoffset:var(--hm-trace,5);opacity:.8}
+.pokemon-theme .hm-host .bt-hero-watch-slot{translate:0 calc(var(--hm-exit,0) * 64px);scale:calc(1 - var(--hm-exit,0) * .065)}
+.pokemon-theme .hm-host .pk-intro{translate:0 calc(var(--hm-exit,0) * -28px)}
+.pokemon-theme .hm-scroll-item{translate:0 calc((1 - var(--hm-reveal,1)) * 52px);opacity:calc(.18 + var(--hm-reveal,1) * .82)}
+.pokemon-theme :is(.pk-skill,.pk-project).hm-scroll-item{scale:calc(.95 + var(--hm-reveal,1) * .05)}
+.pokemon-theme .hm-scroll-section :is(.pk-section-title,.pk-inventory h2){position:relative}
+.pokemon-theme .hm-scroll-section :is(.pk-section-title,.pk-inventory h2)::after{content:"";display:block;width:72px;height:2px;margin-top:16px;background:#b9f568;transform:scaleX(var(--hm-reveal,1));transform-origin:left;opacity:.55}
+@media(max-width:800px){.pokemon-theme .hm-host .bt-hero-watch-slot{translate:0 calc(var(--hm-exit,0) * 24px)}.pokemon-theme .hm-scroll-item{translate:0 calc((1 - var(--hm-reveal,1)) * 32px)}}
+@media(prefers-reduced-motion:reduce){.pokemon-theme .hm-host .bt-hero-watch-slot,.pokemon-theme .hm-host .pk-intro,.pokemon-theme .hm-scroll-item{translate:none;scale:none;opacity:1}.pokemon-theme .hm-decoration{transform:none}.pokemon-theme .hm-flow{opacity:0}}

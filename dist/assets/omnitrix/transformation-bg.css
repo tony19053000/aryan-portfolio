@@ -1,0 +1,21 @@
+.pokemon-theme.has-transformation-bg {
+  isolation: isolate;
+  background: #031a0c;
+}
+
+.pokemon-theme.has-transformation-bg > .transformation-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+  opacity: .22;
+}
+
+.pokemon-theme.has-transformation-bg .hm-decoration {
+  display: none;
+}

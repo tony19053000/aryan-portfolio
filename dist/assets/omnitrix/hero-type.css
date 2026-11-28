@@ -1,0 +1,29 @@
+/* Locally hosted OFL fonts; licenses are stored alongside the font files. */
+@font-face{font-family:HeroComic;src:url('/assets/fonts/Bangers-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:HeroTech;src:url('/assets/fonts/ChakraPetch-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:HeroTech;src:url('/assets/fonts/ChakraPetch-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
+.pokemon-theme .pk-nav .bt-series-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:HeroComic,Impact,sans-serif;font-weight:400;line-height:.92;transform:rotate(-3deg);text-shadow:2px 3px 0 #000;letter-spacing:1.5px;padding-block:2px}
+.pokemon-theme .bt-logo-name{font-size:49px;color:#f4f7ed;-webkit-text-stroke:4px #050a05;paint-order:stroke fill}
+.pokemon-theme .bt-logo-subtitle{font-size:19px;color:#a5ef40;-webkit-text-stroke:3px #050a05;paint-order:stroke fill;letter-spacing:1.4px;margin-top:4px}
+.pokemon-theme .bt-watch-hero .pk-intro h1{font-family:HeroComic,Impact,sans-serif;font-weight:400;font-size:clamp(46px,5.2vw,96px);line-height:1.04;letter-spacing:1.1px;text-shadow:0 3px 0 #001a0b}
+.pokemon-theme .bt-watch-hero .pk-intro>p,.pokemon-theme .bt-watch-hero .pk-intro>.bt-hero-identity{font-family:HeroTech,Arial,sans-serif}
+.pokemon-theme .bt-watch-hero .pk-intro>.bt-hero-identity{font-weight:600;font-size:14px;letter-spacing:.05em}
+.pokemon-theme .bt-watch-hero .pk-button,.pokemon-theme .bt-watch-hero .bt-hero-resume,.pokemon-theme .pk-nav .pk-logout,.pokemon-theme .pk-nav .pk-minimal{font-family:HeroTech,Arial,sans-serif;font-weight:600}
+.pokemon-theme .bt-watch-hero .pk-button{font-size:13px;letter-spacing:.025em}
+.pokemon-theme .hero-watch .hw-title{font-family:HeroComic,Impact,sans-serif;font-weight:400;letter-spacing:.035em;font-size:clamp(25px,5.4cqw,40px)}
+.pokemon-theme .hero-watch .hw-title-small{font-size:clamp(22px,4.8cqw,36px)}
+.pokemon-theme .hero-watch .hw-copy,.pokemon-theme .hero-watch .hw-meta,.pokemon-theme .hero-watch .hw-eyebrow{font-family:HeroTech,Arial,sans-serif}
+@media(max-width:1100px) and (min-width:801px){.pokemon-theme .bt-watch-hero .pk-intro h1{font-size:54px}}
+@media(max-width:800px){.pokemon-theme .pk-nav .bt-series-logo{width:auto;justify-self:center}.pokemon-theme .bt-logo-name{font-size:42px}.pokemon-theme .bt-logo-subtitle{font-size:17px}.pokemon-theme .bt-watch-hero .pk-intro h1{font-size:clamp(46px,8vw,64px)}}
+
+/* The name stays visible while the watch rotates through supporting details. */
+.pokemon-theme .bt-watch-hero .pk-intro>.bt-hero-identity{color:#b8e78c;font-size:12px;font-weight:600;letter-spacing:.17em;margin:0 0 18px}
+.pokemon-theme .bt-watch-hero .pk-intro h1{font-size:clamp(56px,6vw,112px);line-height:1;letter-spacing:1px;margin:0;color:#f1f6e9}
+.pokemon-theme .bt-watch-hero .pk-intro>.bt-hero-statement{font:400 clamp(42px,4vw,74px)/1.08 HeroComic,Impact,sans-serif;letter-spacing:1px;color:#b9f568;margin:8px 0 30px;max-width:none}
+.pokemon-theme .bt-watch-hero .pk-intro>.bt-hero-description{font:400 clamp(17px,1.15vw,21px)/1.75 HeroTech,Arial,sans-serif;max-width:495px;color:#b9cdbb}
+.pokemon-theme .bt-watch-hero .pk-hero-actions{margin-top:32px}
+.pokemon-theme .bt-watch-hero .bt-hero-resume{font-size:12px;letter-spacing:.055em}
+@media(min-width:801px) and (max-width:1100px){.pokemon-theme .bt-watch-hero .pk-intro h1{font-size:58px}.pokemon-theme .bt-watch-hero .pk-intro>.bt-hero-statement{font-size:43px}}
+@media(max-width:800px){.pokemon-theme .bt-watch-hero .pk-intro h1{font-size:clamp(57px,10vw,80px)}.pokemon-theme .bt-watch-hero .pk-intro>.bt-hero-statement{font-size:clamp(43px,7.5vw,60px);margin-bottom:22px}.pokemon-theme .bt-watch-hero .pk-intro>.bt-hero-description{font-size:16px;max-width:440px}.pokemon-theme .bt-watch-hero .pk-hero-actions{margin-top:24px}.pokemon-theme .bt-watch-hero .pk-intro>.bt-hero-identity{font-size:11px;margin-bottom:16px}}
+
+.pokemon-theme .bt-no-break{white-space:nowrap}

@@ -17,3 +17,291 @@
 
 /* Contrast only for text placed directly on the forest-green backdrop. */
 .pokemon-theme .pk-intro>h1,.pokemon-theme .pk-intro>p,.pokemon-theme .pk-section-title,.pokemon-theme .pk-inventory h2,.pokemon-theme .pk-tools,.pokemon-theme .pk-minimal{color:#def4d5}
+/* Classic Omnitrix operator console. */
+.pokemon-theme .pk-hero{gap:64px;align-items:center}
+.pokemon-theme .pk-pokedex{display:block;background:linear-gradient(135deg,#566259,#222c25 25%,#101b14 75%,#637166);border:3px solid #718372;border-radius:28px;padding:16px;box-shadow:0 18px 48px #0005,inset 0 0 0 5px #17231a}
+.pokemon-theme .bt-console-bar{display:flex;align-items:center;gap:10px;color:#d5e9cf;font:700 10px/1.5 Inter,Arial,sans-serif;letter-spacing:.1em;padding:2px 5px 15px}
+.pokemon-theme .bt-console-bar .bt-device-icon{width:34px;height:34px;color:#8de53f;flex:none}
+.pokemon-theme .bt-online{margin-left:auto;color:#8de53f;font-size:9px}
+.pokemon-theme .pk-screen{border:1px solid #465c43;border-radius:14px;background:radial-gradient(ellipse at 10% 0%,#1b3420,#0b120e 65%);padding:25px;color:#d9edce;box-shadow:inset 0 2px 18px #0007}
+.pokemon-theme .pk-trainer{gap:18px;margin-bottom:28px}
+.pokemon-theme .pk-trainer img{border-color:#8de53f;border-radius:50%;width:80px;height:80px;box-shadow:0 0 0 5px #8de53f0d}
+.pokemon-theme .pk-trainer h2{font:800 26px/1.1 Outfit,Inter,sans-serif;color:#f1faec;letter-spacing:.02em;margin-bottom:10px}
+.pokemon-theme .pk-trainer p{font:600 10px/1.7 Inter,Arial,sans-serif;color:#a6bda4;letter-spacing:.1em}
+.pokemon-theme .pk-stat-label{font:700 11px/1.5 Inter,Arial,sans-serif;letter-spacing:.1em;color:#a9bfa6}
+.pokemon-theme .pk-stat-label span:last-child{color:#a1ef68}
+.pokemon-theme .pk-stat-bar{height:7px;background:#253228}
+.pokemon-theme .pk-stat-bar span{box-shadow:0 0 10px #8de53f30}
+.pokemon-theme .pk-expertise{font:500 13px/1.8 Inter,Arial,sans-serif;letter-spacing:0;color:#a9bfa6;border-top-color:#355235;margin-top:24px;padding-top:18px}
+.pokemon-theme .pk-intro h1{font:800 clamp(42px,4.6vw,68px)/1.02 Outfit,Inter,sans-serif;letter-spacing:-.04em;margin-bottom:25px}
+.pokemon-theme .bt-hero-kicker{display:block;font:700 12px/1.5 Inter,Arial,sans-serif;letter-spacing:.2em;color:#9be95c;margin-bottom:18px}
+.pokemon-theme .pk-intro>p{font:400 19px/1.7 Inter,Arial,sans-serif;color:#c2d8bc}
+.pokemon-theme .pk-hero-actions{gap:14px;margin-top:30px}
+.pokemon-theme .pk-hero-actions .pk-button{font:800 11px/1.5 Inter,Arial,sans-serif;letter-spacing:.06em;background:#172b1c;border:1px solid #6f8d66;color:#ecf7e7;border-radius:9px;padding:18px 20px}
+.pokemon-theme .pk-hero-actions .pk-red{background:#8de53f;color:#13200e;border-color:#8de53f;box-shadow:0 0 24px #8de53f18}
+.pokemon-theme .bt-device-icon{width:40px;height:40px;display:block;margin:0 auto 8px;color:#99e760;flex:none}
+.pokemon-theme .pk-badge-icon .bt-device-icon{width:74px;height:74px;color:#243c25;margin:0;animation:pk-badge-turn 7s linear infinite}
+.pokemon-theme .pk-encounters .bt-device-icon{width:30px;height:30px;margin:0;color:#37722e}
+@media(max-width:1100px){.pokemon-theme .pk-hero{gap:36px}.pokemon-theme .pk-screen{padding:20px}.pokemon-theme .pk-trainer h2{font-size:22px}}
+@media(max-width:800px){.pokemon-theme .pk-intro{width:100%}.pokemon-theme .pk-pokedex{padding:16px}.pokemon-theme .pk-intro h1{font-size:56px}.pokemon-theme .pk-trainer h2{font-size:26px}}
+@media(max-width:520px){.pokemon-theme .bt-console-bar{font-size:8px;gap:6px}.pokemon-theme .bt-console-bar .bt-device-icon{width:26px;height:26px}.pokemon-theme .bt-online{font-size:8px}.pokemon-theme .pk-screen{padding:18px}.pokemon-theme .pk-trainer img{width:62px;height:62px}.pokemon-theme .pk-trainer h2{font-size:23px}.pokemon-theme .pk-trainer p{font-size:9px}.pokemon-theme .pk-intro h1{font-size:43px}.pokemon-theme .pk-intro>p{font-size:17px}}
+.pokemon-theme .bt-console-bar .bt-device-icon{margin:0}
+/* Fixed card geometry keeps every skill title on the same baseline. */
+.pokemon-theme .pk-skill{height:281px;box-sizing:border-box}
+.pokemon-theme .pk-skill:before{content:none}
+.pokemon-theme .pk-skill canvas.pk-alien-sprite{position:absolute;top:18px;left:10px;width:calc(100% - 20px);height:218px;max-width:none;margin:0;object-fit:fill}
+.pokemon-theme .pk-skill h3{position:absolute;left:6px;right:6px;bottom:14px;height:29px;font-size:24px;line-height:29px;margin:0;transform:none;white-space:nowrap}
+
+.pokemon-theme .pk-skill h3.pk-skill-long-label{height:auto;min-height:29px;font-size:20px;line-height:22px;white-space:normal;bottom:10px}
+
+/* Video reference: graphite bezel, chartreuse glass, indexed rotation and diamond reveal. */
+.pokemon-theme .bt-tech-kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 16px;max-width:580px}
+.pokemon-theme .bt-tech-kit .bt-kit-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:12px 0;color:#e4f7cf;text-align:center}
+.pokemon-theme .bt-token-control{--token-cycle:12.5s;position:relative;isolation:isolate;display:block;width:132px;height:132px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;filter:drop-shadow(0 5px 4px #00120999);-webkit-tap-highlight-color:transparent}
+.pokemon-theme .bt-token-control::before,.pokemon-theme .bt-token-control::after{content:"";position:absolute;z-index:-1;pointer-events:none;opacity:0;animation:bt-token-charge var(--token-cycle) linear infinite;animation-delay:var(--token-delay)}
+.pokemon-theme .bt-token-control::before{inset:-24%;border-radius:50%;background:radial-gradient(ellipse,#a7ff0033 15%,#7bff0022 40%,transparent 69%),repeating-conic-gradient(from -8deg,transparent 0deg 27deg,#a4ff006b 32deg,#7dff0026 39deg,transparent 46deg 90deg);filter:blur(6px);mask-image:radial-gradient(circle,#000 28%,#0009 43%,transparent 72%)}
+.pokemon-theme .bt-token-control::after{inset:-16% -7%;background:linear-gradient(90deg,transparent 36%,#65ff0040 47%,#a6ff00b3 50%,#65ff0040 53%,transparent 64%);filter:blur(6px);mask-image:radial-gradient(ellipse,#000 18%,#000b 48%,transparent 73%)}
+.pokemon-theme .bt-omnitrix-token{display:block;width:100%;height:100%;overflow:visible}
+.pokemon-theme .bt-token-control:focus-visible{outline:2px solid #d5ff7b;outline-offset:8px}
+.pokemon-theme .bt-token-ring{transform-origin:60px 60px;animation:bt-token-index var(--token-cycle) cubic-bezier(.4,0,.25,1) infinite;animation-delay:var(--token-delay)}
+.pokemon-theme .bt-token-blade{animation-duration:var(--token-cycle);animation-timing-function:linear;animation-iteration-count:infinite;animation-delay:var(--token-delay)}
+.pokemon-theme .bt-token-blade-left{animation-name:bt-token-left}
+.pokemon-theme .bt-token-blade-left-inset{animation-name:bt-token-left-inset}
+.pokemon-theme .bt-token-blade-right{animation-name:bt-token-right}
+.pokemon-theme .bt-token-blade-right-inset{animation-name:bt-token-right-inset}
+.pokemon-theme .bt-token-silhouette{opacity:0;animation:bt-token-specimen var(--token-cycle) linear infinite;animation-delay:var(--token-delay)}
+.pokemon-theme .bt-token-charge-tint{opacity:0;pointer-events:none;mix-blend-mode:screen;animation:bt-token-tint var(--token-cycle) linear infinite;animation-delay:var(--token-delay)}
+.pokemon-theme .bt-tech-kit .pk-pixel{font-size:11px;line-height:1.8;color:#e3ffc6;text-shadow:0 0 12px #a7ff0038}
+.pokemon-theme .bt-token-specimen{margin-top:-7px;font-family:monospace;font-size:10px;line-height:1.4;letter-spacing:1.4px;text-transform:uppercase;color:#a3c58a}
+@keyframes bt-token-index{0%,19%{transform:rotate(0)}25%,39%{transform:rotate(90deg)}42%,47%{transform:rotate(180deg)}50%,55%{transform:rotate(270deg)}58%,63%{transform:rotate(360deg)}66%,71%{transform:rotate(450deg)}74%,87%{transform:rotate(540deg)}94%,100%{transform:rotate(720deg)}}
+@keyframes bt-token-charge{0%,14%,96%,100%{opacity:0}17%,20%{opacity:.95}23%{opacity:.55}27%,39%,50%,63%,74%,87%{opacity:.85}43%,57%,68%,82%{opacity:.6}}
+@keyframes bt-token-tint{0%,14%,96%,100%{opacity:0}17%,20%{opacity:.23}23%{opacity:.1}27%,87%{opacity:.19}}
+@keyframes bt-token-specimen{0%,26%,90%,100%{opacity:0}28%,87%{opacity:1}}
+@keyframes bt-token-left{0%,19%,96%,100%{d:path("M14 17H31L54 60 31 103H14Z")}21%,94%{d:path("M14 17H36L60 60 36 103H14Z")}25%,90%{d:path("M14 17H60L33 60 60 103H14Z")}}
+@keyframes bt-token-left-inset{0%,19%,96%,100%{d:path("M14 22H27L48 60 27 98H14Z")}21%,94%{d:path("M14 22H32L54 60 32 98H14Z")}25%,90%{d:path("M14 22H52L28 60 52 98H14Z")}}
+@keyframes bt-token-right{0%,19%,96%,100%{d:path("M106 17H89L66 60 89 103H106Z")}21%,94%{d:path("M106 17H84L60 60 84 103H106Z")}25%,90%{d:path("M106 17H60L87 60 60 103H106Z")}}
+@keyframes bt-token-right-inset{0%,19%,96%,100%{d:path("M106 22H93L72 60 93 98H106Z")}21%,94%{d:path("M106 22H88L66 60 88 98H106Z")}25%,90%{d:path("M106 22H68L92 60 68 98H106Z")}}
+.pokemon-theme .bt-token-control:is(:hover,:focus-visible,[aria-pressed="true"]) .bt-token-ring{animation-play-state:paused}
+.pokemon-theme .bt-token-control:is(:hover,:focus-visible,[aria-pressed="true"]) .bt-token-blade{animation:none;transition:d .36s ease}
+.pokemon-theme .bt-token-control:is(:hover,:focus-visible,[aria-pressed="true"]) .bt-token-blade-left{d:path("M14 17H60L33 60 60 103H14Z")}
+.pokemon-theme .bt-token-control:is(:hover,:focus-visible,[aria-pressed="true"]) .bt-token-blade-left-inset{d:path("M14 22H52L28 60 52 98H14Z")}
+.pokemon-theme .bt-token-control:is(:hover,:focus-visible,[aria-pressed="true"]) .bt-token-blade-right{d:path("M106 17H60L87 60 60 103H106Z")}
+.pokemon-theme .bt-token-control:is(:hover,:focus-visible,[aria-pressed="true"]) .bt-token-blade-right-inset{d:path("M106 22H68L92 60 68 98H106Z")}
+.pokemon-theme .bt-token-control:is(:hover,:focus-visible,[aria-pressed="true"]) .bt-token-silhouette{animation:none;opacity:1}
+.pokemon-theme .bt-token-control:is(:hover,:focus-visible,[aria-pressed="true"]) .bt-token-charge-tint{animation:none;opacity:.19}
+.pokemon-theme .bt-token-control:is(:hover,:focus-visible,[aria-pressed="true"])::before,.pokemon-theme .bt-token-control:is(:hover,:focus-visible,[aria-pressed="true"])::after{animation:none;opacity:1}
+@media(max-width:520px){.pokemon-theme .bt-tech-kit{gap:22px 8px}.pokemon-theme .bt-token-control{width:104px;height:104px}.pokemon-theme .bt-tech-kit .pk-pixel{font-size:9px}.pokemon-theme .bt-token-specimen{font-size:9px;letter-spacing:.6px}}
+@media(prefers-reduced-motion:reduce){.pokemon-theme .bt-token-control,.pokemon-theme .bt-token-control::before,.pokemon-theme .bt-token-control::after,.pokemon-theme .bt-token-control *{animation:none!important;transition:none!important}.pokemon-theme .bt-token-ring{transform:none}.pokemon-theme .bt-token-blade-left{d:path("M14 17H60L33 60 60 103H14Z")}.pokemon-theme .bt-token-blade-left-inset{d:path("M14 22H52L28 60 52 98H14Z")}.pokemon-theme .bt-token-blade-right{d:path("M106 17H60L87 60 60 103H106Z")}.pokemon-theme .bt-token-blade-right-inset{d:path("M106 22H68L92 60 68 98H106Z")}.pokemon-theme .bt-token-silhouette{opacity:1}.pokemon-theme .bt-token-charge-tint{opacity:.12}.pokemon-theme .bt-token-control::before,.pokemon-theme .bt-token-control::after{opacity:.45}}
+
+/* Three specimens advance with the indexed turns, without activation glow. */
+.pokemon-theme .bt-token-control::before,.pokemon-theme .bt-token-control::after{content:none;display:none}
+.pokemon-theme .bt-token-charge-tint{display:none!important}
+.pokemon-theme .bt-tech-kit .pk-pixel{text-shadow:none}
+.pokemon-theme .bt-token-choice{opacity:0;animation-duration:var(--token-cycle);animation-delay:var(--token-delay);animation-timing-function:steps(1,end);animation-iteration-count:infinite}
+.pokemon-theme .bt-token-choice-0{animation-name:bt-token-choice-first}
+.pokemon-theme .bt-token-choice-1{animation-name:bt-token-choice-second}
+.pokemon-theme .bt-token-choice-2{animation-name:bt-token-choice-third}
+@keyframes bt-token-choice-first{0%{opacity:1}41%{opacity:0}57%{opacity:1}65%,100%{opacity:0}}
+@keyframes bt-token-choice-second{0%{opacity:0}41%{opacity:1}49%{opacity:0}65%{opacity:1}73%,100%{opacity:0}}
+@keyframes bt-token-choice-third{0%{opacity:0}49%{opacity:1}57%{opacity:0}73%,100%{opacity:1}}
+.pokemon-theme .bt-token-control:is(:hover,:focus-visible,[aria-pressed="true"]) .bt-token-choice{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.pokemon-theme .bt-token-choice{opacity:0}.pokemon-theme .bt-token-choice-0{opacity:1}}
+
+/* Readable mission records beside the tool index. */
+.pokemon-theme .pk-encounters{gap:12px}
+.pokemon-theme .pk-encounters .pk-achievement{display:flex;align-items:center;gap:16px;min-height:82px;padding:17px 19px;background:#0b2117;border:1px solid #42613c;border-left:3px solid #9bdd63;border-radius:12px;color:#eef5e6;box-shadow:0 5px 14px #04110920}
+.pokemon-theme .pk-achievement-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #4a693b;border-radius:10px;background:#1b3420}
+.pokemon-theme .pk-encounters .pk-achievement-icon .bt-device-icon{width:27px;height:27px;margin:0;color:#b6ed83}
+.pokemon-theme .pk-achievement-copy{min-width:0;font:500 16px/1.55 Inter,Arial,sans-serif;color:#eef5e6;overflow-wrap:anywhere}
+.pokemon-theme .pk-encounters .pk-achievement-copy strong{display:inline;font:800 1em/1.55 Inter,Arial,sans-serif;color:#c9f69c}
+@media(max-width:520px){.pokemon-theme .pk-encounters .pk-achievement{gap:13px;min-height:78px;padding:15px 14px}.pokemon-theme .pk-achievement-copy{font-size:15px}.pokemon-theme .pk-achievement-icon{flex-basis:38px;width:38px;height:38px}}
+
+/* Compact desktop proportions, retaining the existing artwork and motion. */
+@media(min-width:801px){
+ .pokemon-theme .pk-nav{padding:24px 32px;min-height:96px}
+ .pokemon-theme .pk-journey{font-size:34px}
+ .pokemon-theme .pk-hero{gap:56px;margin-bottom:96px}
+ .pokemon-theme .pk-pokedex{padding:14px;border-radius:23px}
+ .pokemon-theme .pk-screen{padding:20px}
+ .pokemon-theme .pk-trainer{gap:15px;margin-bottom:20px}
+ .pokemon-theme .pk-trainer img{width:66px;height:66px}
+ .pokemon-theme .pk-trainer h2{font-size:23px}
+ .pokemon-theme .pk-expertise{font-size:12px;line-height:1.65;margin-top:18px;padding-top:15px}
+ .pokemon-theme .pk-intro h1{font-size:clamp(42px,4vw,56px);font-weight:700;line-height:1.06;letter-spacing:-.035em;margin-bottom:20px}
+ .pokemon-theme .bt-hero-kicker{font-size:11px;margin-bottom:14px}
+ .pokemon-theme .pk-intro>p{font-size:18px;line-height:1.6}
+ .pokemon-theme .pk-hero-actions{margin-top:24px}
+ .pokemon-theme .pk-hero-actions .pk-button{padding:15px 18px}
+ .pokemon-theme .pk-section{margin-bottom:112px}
+ .pokemon-theme .pk-section-title{font-size:46px;margin-bottom:44px}
+ .pokemon-theme .pk-badge{padding:24px 16px}
+ .pokemon-theme .pk-badge-icon{height:80px;width:80px;margin-bottom:18px}
+ .pokemon-theme .pk-badge-icon .bt-device-icon{width:58px;height:58px}
+ .pokemon-theme .pk-skills{gap:28px 32px}
+ .pokemon-theme .pk-inventory{gap:56px}
+ .pokemon-theme .pk-inventory h2{font-size:38px;margin-bottom:32px}
+ .pokemon-theme .pk-experience{padding:24px 26px}
+ .pokemon-theme .pk-experience h3{font-size:34px}
+ .pokemon-theme .pk-project-section{margin-bottom:96px}
+ .pokemon-theme .pk-projects{gap:32px}
+ .pokemon-theme .pk-project{padding:20px;border-width:10px}
+ .pokemon-theme .pk-project h3{font-size:29px}
+ .pokemon-theme .pk-project-image{padding:12px;margin-bottom:20px}
+ .pokemon-theme .pk-project-image img{height:160px}
+}
+@media(min-width:521px){
+ .pokemon-theme .pk-skill{height:230px;border-radius:25px;box-shadow:0 8px #333}
+ .pokemon-theme .pk-skill canvas.pk-alien-sprite{top:14px;height:168px}
+ .pokemon-theme .pk-skill h3{bottom:12px;height:27px;font-size:22px;line-height:27px}
+ .pokemon-theme .pk-skill h3.pk-skill-long-label{font-size:17px;line-height:19px;height:auto;min-height:27px;bottom:9px}
+ .pokemon-theme .bt-token-control{width:88px;height:88px}
+ .pokemon-theme .bt-tech-kit{max-width:460px;gap:18px 16px}
+ .pokemon-theme .bt-tech-kit .bt-kit-item{gap:9px;padding:8px 0}
+ .pokemon-theme .bt-tech-kit .pk-pixel{font-size:10px}
+ .pokemon-theme .pk-encounters{gap:12px}
+ .pokemon-theme .pk-encounters .pk-achievement{min-height:72px;padding:14px 16px;gap:14px}
+ .pokemon-theme .pk-achievement-copy{font-size:15px;line-height:1.5}
+}
+@media(min-width:521px) and (max-width:800px){
+ .pokemon-theme .pk-section{margin-bottom:96px}
+ .pokemon-theme .pk-section-title{font-size:42px;margin-bottom:38px}
+ .pokemon-theme .pk-inventory h2{font-size:36px;margin-bottom:28px}
+ .pokemon-theme .pk-intro h1{font-size:48px}
+}
+
+/* The operator's watch anchors the portfolio; shared spacing keeps the story legible. */
+.pokemon-theme{--bt-accent:#b9f568;color:#e3eddd;background-image:radial-gradient(ellipse at 24% 10%,#255c343f,transparent 40%),radial-gradient(ellipse at 80% 55%,#1a4b2b30,transparent 50%),linear-gradient(145deg,#0a2419,#103925 45%,#071e15);background-color:#0a2419}
+.pokemon-theme .pk-main{max-width:1320px;padding:12px 48px 32px}
+.pokemon-theme .pk-nav{max-width:1512px;margin:auto;padding:24px 40px}
+.pokemon-theme .pk-journey{font-size:29px}
+.pokemon-theme .bt-watch-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;margin-bottom:76px}
+.pokemon-theme .bt-hero-watch-slot{min-width:0}
+.pokemon-theme .bt-watch-hero .pk-intro{padding-bottom:48px}
+.pokemon-theme .bt-watch-hero .bt-hero-kicker{color:#b9f568;display:block;font:700 10px/1.7 monospace;letter-spacing:2px;margin:0 0 24px}
+.pokemon-theme .bt-watch-hero .pk-intro h1{font:750 clamp(38px,4vw,58px)/1.07 Inter,Arial,sans-serif;letter-spacing:-2.5px;margin:0 0 25px;color:#f1f6e9}
+.pokemon-theme .bt-watch-hero h1 span{color:#c4f58b}
+.pokemon-theme .bt-watch-hero .pk-intro>p{color:#b9cdbb;font:400 17px/1.85 Inter,Arial,sans-serif;max-width:440px}
+.pokemon-theme .bt-hero-instruction{display:flex;align-items:center;gap:10px;color:#839d86;font:12px/1.6 Inter,Arial,sans-serif;margin-top:26px}
+.pokemon-theme .bt-hero-instruction>span{font-size:22px;color:#b9f568}
+.pokemon-theme .bt-watch-hero .pk-hero-actions{gap:12px;margin-top:26px}
+.pokemon-theme .bt-watch-hero .pk-button{font-size:9px;border-radius:7px;padding:15px 16px;border:1px solid #60804e}
+.pokemon-theme .bt-watch-hero .pk-red{background:#b9f568;color:#11250b;border-color:#b9f568;box-shadow:0 4px 20px #b9f56815}
+.pokemon-theme .bt-missions-link{background:#153423;color:#e6efdd}
+.pokemon-theme .bt-hero-resume{align-self:flex-start;font:12px/1.5 Inter,Arial,sans-serif;color:#9fb99d;border-bottom:1px solid #638260;margin-top:22px;padding-bottom:3px}
+.pokemon-theme .pk-section{margin-bottom:104px}
+.pokemon-theme .pk-section-title{font-size:42px;text-align:left;margin-bottom:38px;color:#e5f0d9}
+.pokemon-theme .bt-record-section{padding:28px 0 0;border-top:1px solid #b7dda326;margin-bottom:96px}
+.pokemon-theme .bt-record-section .pk-section-title{font:600 12px/1.6 monospace;letter-spacing:2px;text-transform:uppercase;color:#9bb69b;margin-bottom:24px}
+.pokemon-theme .pk-badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pokemon-theme .bt-record-section .pk-badge{width:100%;border:1px solid #45634b;background:#0c281c;border-radius:12px;align-items:flex-start;text-align:left;padding:22px 26px;color:#e3eddd}
+.pokemon-theme .bt-record-index{font-size:8px;color:#9ec48c;margin-bottom:15px}
+.pokemon-theme .bt-record-section .pk-badge-title{min-height:0;margin-bottom:10px;font-size:11px;color:#e6efdd}
+.pokemon-theme .bt-record-section .pk-badge-rank{font:700 28px/1.2 Inter,Arial,sans-serif;color:#c9f69c}
+.pokemon-theme .bt-record-section .pk-badge-subrank{font:400 12px/1.5 Inter,Arial,sans-serif;margin-top:8px;color:#adc2ac;opacity:1}
+.pokemon-theme .bt-historical-note{font:11px/1.6 Inter,Arial,sans-serif;color:#92aa92;margin-top:17px}
+.pokemon-theme .pk-timeline{max-width:none}
+.pokemon-theme .pk-experience{border:1px solid #4b6751;border-radius:15px;background:#102d20;color:#dfebd8;box-shadow:none;padding:28px 32px}
+.pokemon-theme .pk-experience h3{font-size:34px;color:#eaf1e3}
+.pokemon-theme .pk-experience summary>p{color:#b8cbb8;font-size:16px;max-width:850px}
+.pokemon-theme .pk-role{color:#a2bb9f;font-size:10px}
+.pokemon-theme .pk-date{background:#213e29;border:1px solid #536c49;color:#c9e5b1;font-size:9px}
+.pokemon-theme .pk-map-dot{background:#183524;border-color:#a5df66;width:24px;height:24px;margin-left:-5px}
+.pokemon-theme .pk-timeline:before{width:2px;background:#456344;left:21px}
+.pokemon-theme .pk-experience-details{border-color:#54704a55;color:#b8cbb8;font:14px/1.75 Inter,Arial,sans-serif}
+.pokemon-theme .pk-expand{font-size:9px;color:#a1c481}
+.pokemon-theme .pk-experience[open] .pk-expand{color:#b9f568}
+.pokemon-theme .pk-inventory{gap:56px}
+.pokemon-theme .pk-inventory h2{font-size:34px;margin-bottom:32px;color:#e5f0d9}
+.pokemon-theme .pk-projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.pokemon-theme .pk-project-section{margin-bottom:104px}
+.pokemon-theme .pk-project{background:#eef1e7;border:1px solid #8b9c7f;border-radius:16px;padding:24px;box-shadow:0 10px 25px #0002;color:#223121}
+.pokemon-theme .pk-project-image{padding:0;background:#102219;border:1px solid #566c4d;border-radius:9px;overflow:hidden;margin:20px 0 24px}
+.pokemon-theme .pk-project-image img{height:220px;width:100%;object-fit:contain}
+.pokemon-theme .pk-project h3{font:700 26px/1.25 Inter,Arial,sans-serif;letter-spacing:-.7px}
+.pokemon-theme .pk-project>p{font:400 14px/1.75 Inter,Arial,sans-serif;color:#51624e}
+.pokemon-theme .pk-project .pk-project-meta{font-size:8px;color:#455e39}
+.pokemon-theme .pk-project .pk-tech{gap:7px;margin-top:20px}
+.pokemon-theme .pk-project .pk-tech span{font-size:8px;background:#dce3d2;color:#38512e;border:1px solid #c8d2bd}
+.pokemon-theme .bt-project-actions{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #bcc8b0;margin-top:22px;padding-top:18px;align-items:center}
+.pokemon-theme .bt-project-actions button{border:0;padding:0;background:none;color:#233c19;font-size:9px}
+.pokemon-theme .bt-project-actions a{font:600 12px/1.5 Inter,Arial,sans-serif;color:#3c612d}
+.pokemon-theme .bt-cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pokemon-theme .bt-certificate{border-top:1px solid #54734b;padding:22px 0 6px}
+.pokemon-theme .bt-certificate>span{font-size:8px;color:#8ba684}
+.pokemon-theme .bt-certificate h3{font:500 17px/1.6 Inter,Arial,sans-serif;color:#d6e3ce;margin-top:12px}
+.pokemon-theme .pk-footer{background:#071b12;border-top:1px solid #365334;padding:64px 32px 110px;color:#c9d9c2}
+.pokemon-theme .pk-footer h2{font-size:42px;color:#edf5e3}
+.pokemon-theme .pk-footer>p{font:14px/1.8 Inter,Arial,sans-serif;max-width:640px;margin:20px auto 28px;color:#9fb399}
+.pokemon-theme .pk-footer-actions{margin-bottom:36px}
+.pokemon-theme .pk-footer-actions>span{font-size:9px;color:#7f987a}
+.pokemon-theme .pk-footer small{font-size:8px;color:#748b70}
+.pokemon-theme .pk-music{background:#102b1c;border:1px solid #61814d;color:#c4e4aa;font-size:9px;padding:12px 14px;border-radius:7px}
+.pokemon-theme :is(button,a,summary):focus-visible{outline:2px solid #b9f568;outline-offset:5px}
+@media(max-width:1000px){.pokemon-theme .pk-main{padding-left:30px;padding-right:30px}.pokemon-theme .bt-watch-hero{gap:28px}.pokemon-theme .bt-watch-hero .pk-intro h1{font-size:43px;letter-spacing:-1.8px}.pokemon-theme .bt-watch-hero .pk-intro>p{font-size:15px}.pokemon-theme .pk-inventory{gap:32px}.pokemon-theme .pk-inventory h2{font-size:29px}}
+@media(max-width:800px){.pokemon-theme .pk-main{padding:0 24px 24px}.pokemon-theme .pk-nav{padding:22px 24px}.pokemon-theme .bt-watch-hero{display:flex;flex-direction:column;gap:28px;margin-bottom:64px}.pokemon-theme .bt-hero-watch-slot{width:100%;max-width:570px}.pokemon-theme .bt-watch-hero .pk-intro{width:100%;padding:0 0 12px;max-width:570px}.pokemon-theme .bt-watch-hero .pk-intro h1{font-size:48px}.pokemon-theme .bt-watch-hero .pk-intro>p{max-width:100%;font-size:16px}.pokemon-theme .bt-watch-hero .bt-hero-kicker{margin-bottom:18px}.pokemon-theme .pk-section-title{text-align:left;font-size:37px}.pokemon-theme .pk-section{margin-bottom:80px}.pokemon-theme .pk-project-image img{height:170px}.pokemon-theme .pk-project{padding:18px}.pokemon-theme .pk-project h3{font-size:23px}.pokemon-theme .pk-projects{gap:22px}.pokemon-theme .pk-inventory{gap:52px}}
+@media(max-width:520px){.pokemon-theme .pk-main{padding:0 18px 20px}.pokemon-theme .pk-nav{padding:20px 18px}.pokemon-theme .pk-journey{font-size:24px}.pokemon-theme .bt-watch-hero .pk-intro h1{font-size:42px}.pokemon-theme .bt-watch-hero .bt-hero-kicker{font-size:8px;letter-spacing:1.5px}.pokemon-theme .pk-badges{grid-template-columns:1fr;gap:12px}.pokemon-theme .bt-record-section .pk-badge{padding:20px 22px}.pokemon-theme .bt-record-section .pk-badge-rank{font-size:25px}.pokemon-theme .pk-section-title{font-size:34px}.pokemon-theme .pk-projects{grid-template-columns:1fr}.pokemon-theme .pk-project-image img{height:200px}.pokemon-theme .pk-experience{padding:22px 18px}.pokemon-theme .pk-experience h3{font-size:29px}.pokemon-theme .pk-date{font-size:8px;white-space:normal}.pokemon-theme .pk-timeline-stop{gap:12px}.pokemon-theme .pk-map-dot{margin-left:0}.pokemon-theme .pk-timeline:before{left:11px}.pokemon-theme .bt-cert-grid{grid-template-columns:1fr}.pokemon-theme .pk-footer{padding-left:20px;padding-right:20px}.pokemon-theme .pk-footer h2{font-size:35px}}
+
+.pokemon-theme .pk-project{display:flex;flex-direction:column}
+.pokemon-theme .bt-project-actions{margin-top:auto;padding-top:18px}
+.pokemon-theme .pk-project>p:last-of-type{margin-bottom:22px}
+.pokemon-theme .pk-project-meta>span:last-child{color:#59783d}
+.pokemon-theme .pk-dialog{border:1px solid #759356;border-radius:20px;background:#eef1e7;color:#253422;box-shadow:0 24px 100px #0009;padding:44px}
+.pokemon-theme .pk-dialog-copy h2{font:750 38px/1.2 Inter,Arial,sans-serif;letter-spacing:-1px;color:#1c3017}
+.pokemon-theme .pk-entry{color:#587544;font-size:9px}
+.pokemon-theme .pk-dialog-description{font:400 16px/1.75 Inter,Arial,sans-serif;color:#43573c;margin-top:22px}
+.pokemon-theme .pk-dialog-copy>p:last-of-type{color:#5d6e55;font:13px/1.6 Inter,Arial,sans-serif}
+.pokemon-theme .pk-battle{background:#a6df66;color:#172d0d;border:1px solid #6e963c;border-radius:8px;box-shadow:none;font-size:10px;margin-top:24px;padding:15px}
+.pokemon-theme .pk-modal-close{background:#233c20;color:#e5f1d9;font-size:9px;border-radius:7px;padding:10px 12px}
+@media(max-width:800px){.pokemon-theme .pk-dialog{padding:30px 24px}.pokemon-theme .pk-dialog-copy h2{font-size:30px}}
+.pokemon-theme .pk-skill{color:#283b25}
+.pokemon-theme .pk-skill h3{color:#283b25}
+.pokemon-theme .pk-level{color:#f0f6e9;background:#293d28}
+
+.pokemon-theme .bt-watch-hero .pk-intro>p{font-size:18px;line-height:1.8;color:#b9cdbb}
+.pokemon-theme .bt-watch-hero .pk-hero-actions{align-items:center;gap:24px;margin-top:30px}
+.pokemon-theme .bt-watch-hero .bt-hero-resume{margin:0;align-self:center}
+.pokemon-theme .bt-watch-hero .pk-intro{padding-bottom:16px}
+
+/* Give the watch and introduction distinct space on wide screens. */
+@media(min-width:1101px){
+ .pokemon-theme .bt-watch-hero{width:calc(100% + 80px);margin-left:-40px;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:112px}
+ .pokemon-theme .bt-watch-hero .pk-intro{max-width:450px}
+}
+@media(min-width:801px) and (max-width:1100px){
+ .pokemon-theme .bt-watch-hero{column-gap:52px}
+}
+
+/* The opening composition owns the first viewport; records begin below it. */
+.pokemon-theme .bt-watch-hero{min-height:calc(100svh - var(--bt-hero-offset,108px));margin-bottom:64px;padding-block:24px;box-sizing:border-box}
+@media(min-width:801px){
+ .pokemon-theme .bt-hero-watch-slot .hero-watch{max-width:min(740px,calc((100svh - var(--bt-hero-offset,108px) - 88px) * 740 / 705))}
+}
+
+/* Quiet navigation, balanced around the centered page title. */
+.pokemon-theme .pk-nav{display:grid;grid-template-columns:1fr auto 1fr}
+.pokemon-theme .pk-nav .pk-logout,.pokemon-theme .pk-nav .pk-minimal{padding:4px 0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#9caf9b;font:500 12px/1.6 Inter,Arial,sans-serif;letter-spacing:1.1px;transition:color .2s}
+.pokemon-theme .pk-nav .pk-logout{justify-self:start}
+.pokemon-theme .pk-nav .pk-nav-end{justify-self:end}
+.pokemon-theme .pk-nav .pk-logout:hover,.pokemon-theme .pk-nav .pk-minimal:hover{color:#e7f4df;transform:none}
+@media(max-width:800px){.pokemon-theme .pk-nav{grid-template-columns:1fr 1fr;gap:16px}.pokemon-theme .pk-nav .pk-journey{grid-column:1/-1;grid-row:1}.pokemon-theme .pk-nav .pk-logout,.pokemon-theme .pk-nav .pk-nav-end{grid-row:2}}
+
+.pokemon-theme .pk-nav{max-width:none;width:100%;margin-inline:0;padding-inline:24px}
+@media(max-width:520px){.pokemon-theme .pk-nav{padding-inline:16px}}
+
+/* Let the opening composition use the screen, independently of the content column below. */
+@media(min-width:1101px){
+ .pokemon-theme .bt-watch-hero{width:min(1640px,calc(100vw - 96px));margin-left:calc((100% - min(1640px,calc(100vw - 96px))) / 2);grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:clamp(64px,5.5vw,106px);padding-block:28px}
+ .pokemon-theme .bt-hero-watch-slot .hero-watch{max-width:min(860px,calc((100svh - var(--bt-hero-offset,108px) - 64px) * 740 / 705))}
+ .pokemon-theme .bt-watch-hero .pk-intro{max-width:650px;padding-bottom:0}
+ .pokemon-theme .bt-watch-hero .pk-intro h1{font-size:clamp(52px,4.6vw,84px);line-height:1.04;letter-spacing:-.045em;margin-bottom:32px}
+ .pokemon-theme .bt-watch-hero .pk-intro>p{font-size:clamp(18px,1.2vw,21px);line-height:1.75;max-width:520px}
+ .pokemon-theme .bt-watch-hero .pk-hero-actions{margin-top:36px;gap:28px}
+ .pokemon-theme .bt-watch-hero .pk-button{font-size:10px;padding:18px 22px}
+ .pokemon-theme .bt-watch-hero .bt-hero-resume{font-size:14px}
+}
+
+/* Keep the introduction readable independently of the rotating watch display. */
+.pokemon-theme .bt-watch-hero .pk-intro>.bt-hero-identity{font:500 13px/1.6 Inter,Arial,sans-serif;letter-spacing:.055em;color:#bdd0b9;margin:0 0 20px}
+.pokemon-theme .bt-hero-identity>span{color:#8bc457;padding-inline:6px}
+.pokemon-theme .bt-watch-hero .pk-button{font-size:12px}
+@media(min-width:1101px){.pokemon-theme .bt-hero-watch-slot .hero-watch{width:92%;max-width:min(791.2px,calc((100svh - var(--bt-hero-offset,108px) - 64px) * 740 / 705 * .92))}}

@@ -1,0 +1,106 @@
+/* Classic front-view Omnitrix: isolated from the portfolio theme. */
+.hero-watch{position:relative;width:100%;max-width:740px;margin-inline:auto;color:#d7e6cc;font-family:Inter,Arial,sans-serif;text-align:center;isolation:isolate}
+.hero-watch *{box-sizing:border-box}
+.hero-watch .hw-device{position:relative;width:100%;aspect-ratio:740/705;container-type:inline-size;touch-action:pan-y;filter:drop-shadow(0 20px 20px #0008)}
+.hero-watch .hw-art{display:block;width:100%;height:100%;overflow:visible}
+.hero-watch .hw-bezel{transform-origin:60px 60px;transition:transform .62s cubic-bezier(.4,0,.25,1)}
+.hero-watch .hw-blade{transition:d .3s cubic-bezier(.45,0,.2,1)}
+.hero-watch.hw-is-open .hw-left{d:path("M14 17H48L14 60 48 103H14Z")}
+.hero-watch.hw-is-open .hw-left-inset{d:path("M14 22H40L9 60 40 98H14Z")}
+.hero-watch.hw-is-open .hw-right{d:path("M106 17H72L106 60 72 103H106Z")}
+.hero-watch.hw-is-open .hw-right-inset{d:path("M106 22H80L111 60 80 98H106Z")}
+.hero-watch .hw-face{position:absolute;top:47.52%;left:50%;width:41.5%;height:38%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;color:#172b0c;text-align:center;opacity:0;pointer-events:none;transition:opacity .12s;text-shadow:0 1px 0 #eeffb82b}
+.hero-watch.hw-is-open .hw-face{opacity:1;pointer-events:auto;transition:opacity .2s .16s}
+.hero-watch .hw-screen{width:100%;min-width:0}
+.hero-watch .hw-page{display:flex;align-items:center;flex-direction:column;justify-content:center;width:100%;min-width:0;margin:0;padding:0}
+.hero-watch .hw-page[hidden]{display:none}
+.hero-watch .hw-eyebrow{margin:0 0 1.5cqw;font:700 clamp(7px,1.45cqw,10px)/1.15 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.09em;color:#385018}
+.hero-watch .hw-title{margin:0 0 1.5cqw;color:#142708;font-family:Inter,Arial,sans-serif;font-size:clamp(22px,4.8cqw,35px);font-weight:800;line-height:1.04;letter-spacing:-.045em;text-transform:none;text-wrap:balance;text-shadow:none}
+.hero-watch .hw-title-small{font-size:clamp(19px,4.1cqw,30px);line-height:1.08}
+.hero-watch .hw-copy{max-width:100%;margin:0;color:#1d350d;font:500 clamp(10.5px,2.15cqw,15px)/1.35 Inter,Arial,sans-serif;text-wrap:balance}
+.hero-watch .hw-primary{font-weight:700}
+.hero-watch .hw-meta{max-width:100%;margin:1.5cqw 0 0;color:#355019;font:500 clamp(9px,1.65cqw,12px)/1.3 Inter,Arial,sans-serif;text-wrap:balance}
+.hero-watch .hw-focus{display:grid;grid-template-columns:1fr 1fr;gap:1cqw;width:100%;margin:0}
+.hero-watch .hw-focus span{display:flex;align-items:center;justify-content:center;min-height:4.8cqw;padding:.7cqw .6cqw;border:1px solid #36511355;border-radius:4px;background:#e7ff9633;color:#233d0f;font:600 clamp(9px,1.7cqw,12px)/1.2 Inter,Arial,sans-serif}
+.hero-watch .hw-number{margin-bottom:.8cqw;font-size:clamp(36px,8cqw,58px);letter-spacing:-.065em;line-height:.95}
+.hero-watch .hw-footnote{margin:1.3cqw 0 0;color:#3c5521;font:500 clamp(7px,1.25cqw,9px)/1.2 Inter,Arial,sans-serif}
+.hero-watch .hw-title-contact{font-size:clamp(18px,4cqw,29px);margin-bottom:1.3cqw}
+.hero-watch .hw-email{display:block;max-width:100%;font:600 clamp(10.5px,1.8cqw,13px)/1.3 Inter,Arial,sans-serif;overflow-wrap:anywhere}
+.hero-watch .hw-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.3cqw 2cqw;margin:2cqw 0 0;width:100%;font:600 clamp(10px,1.9cqw,13px)/1.4 Inter,Arial,sans-serif}
+.hero-watch .hw-links a,.hero-watch .hw-email{color:#1b350c;text-decoration:underline;text-decoration-color:#476a28;text-underline-offset:3px}
+.hero-watch .hw-links a:hover,.hero-watch .hw-email:hover{color:#000;background:#e9ff9e66}
+.hero-watch .hw-unavailable{display:flex;gap:.7cqw;align-items:baseline;flex-basis:100%;justify-content:center;color:#3c5521}
+.hero-watch .hw-unavailable small{font-size:.75em;font-weight:500}
+.hero-watch .hw-toggle{position:absolute;top:83.97%;left:45.4%;width:9.2%;aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation}
+.hero-watch .hw-toggle:hover{background:#edff9b26;box-shadow:0 0 20px #b6ff4640}
+.hero-watch .hw-toggle:active{transform:translateY(2px)}
+.hero-watch .hw-browse{display:flex;align-items:center;justify-content:center;gap:18px;margin:-2px 0 9px}
+.hero-watch .hw-arrow{display:grid;place-items:center;width:40px;height:34px;padding:0;border:1px solid #526b3a;border-radius:7px;background:#142219;color:#cdff89;font:400 26px/1 Arial,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 #d7fbb515;touch-action:manipulation}
+.hero-watch .hw-arrow:hover{border-color:#b2ee71;background:#263d21}
+.hero-watch .hw-counter{color:#d5f2bb;font:700 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px}
+.hero-watch .hw-counter span{color:#849b75}
+.hero-watch .hw-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:min(100%,550px);margin:auto}
+.hero-watch .hw-tabs button{padding:8px 11px;min-height:34px;border:1px solid #3b5032;border-radius:6px;background:#132218;color:#aabd9c;font:600 11px/1.2 Inter,Arial,sans-serif;cursor:pointer;box-shadow:none;touch-action:manipulation}
+.hero-watch .hw-tabs button:hover{color:#e4ffbd;border-color:#7f9f5b}
+.hero-watch .hw-tabs button[aria-pressed=true]{background:#b6ee71;border-color:#c6ff87;color:#172b0e}
+.hero-watch .hw-hint{margin:10px 0 0;color:#9eaf92;font:400 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.01em}
+.hero-watch button:focus-visible,.hero-watch a:focus-visible,.hero-watch summary:focus-visible{outline:2px solid #dcffa6;outline-offset:4px}
+.hero-watch .hw-face a:focus-visible{outline-color:#1d3a0c;outline-offset:2px}
+.hero-watch .hw-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hero-watch .hw-dossier{max-width:390px;margin:9px auto 0;text-align:left;font:400 12px/1.6 Inter,Arial,sans-serif;color:#b6c9a8}
+.hero-watch .hw-dossier summary{width:fit-content;margin:auto;cursor:pointer;color:#c4e6a2;font-size:10px;text-decoration:underline;text-underline-offset:4px;list-style:none}
+.hero-watch .hw-dossier summary::-webkit-details-marker{display:none}
+.hero-watch .hw-dossier summary span{display:inline-block;margin-left:6px;text-decoration:none}
+.hero-watch .hw-dossier[open] summary span{transform:rotate(45deg)}
+.hero-watch .hw-dossier p{margin:12px 0 0;font:inherit;color:inherit}
+.hero-watch .hw-dossier strong{font-weight:600;color:#dbedce}
+@media(max-width:600px){
+ .hero-watch .hw-browse{margin:3px 0 8px;gap:14px}
+ .hero-watch .hw-arrow{width:40px;height:34px}
+ .hero-watch .hw-tabs{max-width:365px;gap:4px}
+ .hero-watch .hw-tabs button{font-size:9px;padding:7px 8px;min-height:32px}
+ .hero-watch .hw-hint{font-size:9px;margin-top:9px}
+ .hero-watch .hw-eyebrow{letter-spacing:.035em}
+ .hero-watch .hw-dossier{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){.hero-watch .hw-blade,.hero-watch .hw-bezel,.hero-watch .hw-face{transition:none!important}}
+
+/* Automatic opening profile: a luminous dial, without selection controls. */
+.hero-watch .hw-device{isolation:isolate}
+.hero-watch .hw-device:before{content:'';position:absolute;z-index:-1;inset:0% -9% 3%;border-radius:50%;background:radial-gradient(ellipse,#aaff0070 0%,#8dff0042 37%,#7fff0025 53%,transparent 72%);filter:blur(24px);transform:scale(1.18);animation:hw-aura 5.5s ease-in-out infinite;pointer-events:none}
+.hero-watch .hw-device:after{content:'';position:absolute;inset:22% 23% 27%;border-radius:50%;box-shadow:0 0 35px #aaff0033,inset 0 0 20px #daff4520;pointer-events:none;animation:hw-glass-pulse 5.5s ease-in-out infinite}
+.hero-watch.hw-changing .hw-device:after{box-shadow:0 0 65px #aaff0080,inset 0 0 35px #e5ff7a50}
+.hero-watch .hw-portrait{width:62cqw;max-width:76%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid #42670d;box-shadow:0 0 0 5px #e2ff9a30,0 5px 18px #35510d55}
+.hero-watch .hw-playback{display:block;margin:4px auto 0;width:28px;height:28px;padding:0;border:1px solid #63824a55;border-radius:50%;background:#102c1c88;color:#9fbd85;font:11px Arial,sans-serif;cursor:pointer;opacity:.65}
+.hero-watch .hw-playback:hover,.hero-watch .hw-playback:focus-visible{opacity:1;border-color:#b5ef72}
+.hero-watch.hw-paused .hw-device:before,.hero-watch.hw-paused .hw-device:after{animation-play-state:paused}
+@keyframes hw-aura{0%,72%,100%{opacity:.5;transform:scale(1.13)}84%{opacity:1;transform:scale(1.28)}}
+@keyframes hw-glass-pulse{0%,72%,100%{opacity:.45}84%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero-watch .hw-device:before,.hero-watch .hw-device:after{animation:none}}
+
+/* Reference-video lighting: distinct rays and an illuminated bezel. */
+.hero-watch .hw-device:before,.hero-watch .hw-device:after{display:none}
+.hero-watch .hw-light-rays{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;opacity:.7;mix-blend-mode:screen;transition:opacity .25s}
+.hero-watch .hw-face{z-index:2}
+.hero-watch .hw-beams{transform-origin:370px 370px;animation:hw-ray-sweep 7s ease-in-out infinite;filter:blur(5px)}
+.hero-watch .hw-light-rim{opacity:.62;animation:hw-rim-breathe 2.8s ease-in-out infinite}
+.hero-watch .hw-light-points{opacity:.55;filter:blur(4px)}
+.hero-watch.hw-changing .hw-light-rays{opacity:1}
+.hero-watch.hw-changing .hw-light-rim{opacity:1}
+.hero-watch.hw-paused .hw-beams,.hero-watch.hw-paused .hw-light-rim{animation-play-state:paused}
+@keyframes hw-ray-sweep{0%,100%{transform:rotate(-7deg);opacity:.7}35%{transform:rotate(5deg);opacity:1}70%{transform:rotate(-2deg);opacity:.8}}
+@keyframes hw-rim-breathe{0%,100%{opacity:.5}50%{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.hero-watch .hw-beams,.hero-watch .hw-light-rim{animation:none}.hero-watch .hw-light-rays{opacity:.4}}
+/* The dial emits light only during its change sequence. */
+.hero-watch .hw-light-rays{opacity:0;transition:opacity .22s ease}
+.hero-watch.hw-changing .hw-light-rays{opacity:.7}
+.hero-watch .hw-beams,.hero-watch .hw-light-rim{animation:none}
+@media(prefers-reduced-motion:reduce){.hero-watch .hw-light-rays,.hero-watch.hw-changing .hw-light-rays{opacity:0}}
+/* A restrained edge glow during changes; no projected light beams. */
+.hero-watch .hw-beams,.hero-watch .hw-rim-tint,.hero-watch .hw-light-points{display:none}
+.hero-watch .hw-light-rim{opacity:.24}
+.hero-watch.hw-changing .hw-light-rays{opacity:.42}
+.hero-watch.hw-changing .hw-light-rim{opacity:.24}
+.hero-watch .hw-device:before{display:block;inset:13% 13% 17%;background:transparent;border-radius:47%;box-shadow:0 0 23px 7px #a8ff0033;filter:blur(7px);transform:none;animation:none;opacity:0;transition:opacity .25s ease}
+.hero-watch.hw-changing .hw-device:before{opacity:.65}
+@media(prefers-reduced-motion:reduce){.hero-watch.hw-changing .hw-device:before{opacity:0}.hero-watch.hw-changing .hw-light-rays{opacity:0}}
