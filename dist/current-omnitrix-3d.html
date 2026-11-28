@@ -3,31 +3,31 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101310">
   <title>Current Omnitrix · 3D prototype</title>
-  <link rel="stylesheet" href="/assets/omnitrix/current-watch-3d.css">
+  <link rel="stylesheet" href="/assets/omnitrix/current-watch-3d.css?v=layered-crown-v4">
 </head>
 <body>
 <main class="studio">
   <header class="topbar"><a href="/current-omnitrix-3d.html" class="wordmark"><span class="emblem" aria-hidden="true">⌛</span> OMNITRIX <span>DESIGN STUDY</span></a><div class="badge"><i></i> CURRENT DESIGN / TRUE 3D</div></header>
   <section class="viewer-layout">
     <div class="viewport" id="watch-stage">
-      <div class="viewer-caption"><span class="eyebrow">THE APPROVED DESIGN, IN THREE DIMENSIONS</span><h1>Classic. Every angle.</h1><p>Drag to explore the case, raised dial, and open wrist cuff.</p></div>
+      <div class="viewer-caption"><span class="eyebrow">CLASSIC OMNITRIX / CURVED CONSTRUCTION</span><h1>Classic. Every angle.</h1><p>Drag to explore the case, raised dial, and open wrist cuff.</p></div>
       <canvas id="watch-canvas" tabindex="0" aria-label="Interactive three dimensional Omnitrix. Drag or use arrow keys to orbit, scroll or pinch to zoom. Enter opens or closes the dial, R rotates the selection, F returns to the front."></canvas>
       <div id="fallback" hidden><strong>The 3D viewer couldn’t start.</strong><span>Enable WebGL in your browser, then reload this page.</span></div>
       <div class="view-switch" aria-label="Camera view"><button data-view="front" aria-pressed="true">Front</button><button data-view="quarter" aria-pressed="false">Three-quarter</button><button data-view="side" aria-pressed="false">Side</button><button data-view="back" aria-pressed="false">Back</button></div>
       <div class="gesture-hint"><span>DRAG TO ORBIT</span><span>SCROLL / PINCH TO ZOOM</span><button id="reset-zoom" title="Reset zoom">Reset zoom</button></div>
     </div>
     <aside class="inspector">
-      <div class="design-heading"><span class="eyebrow">CURRENT MODEL / 01</span><h2>The original<br>silhouette.</h2><p>The charcoal case, four curved ivory lobes, and four green dial lights follow the approved front artwork.</p></div>
-      <figure class="reference-card"><div id="reference-art"></div><figcaption><span>APPROVED FRONT ART</span><span>2D REFERENCE</span></figcaption></figure>
+      <div class="design-heading"><span class="eyebrow">CURRENT MODEL / 01</span><h2>Dial. Crown.<br>Extending cuff.</h2><p>The circular dial sits on a square armored crown. The band extends beyond it, with thicker ivory shoulders wrapping around the cuff.</p></div>
+      <figure class="reference-card"><div class="reference-pair"><div><div id="reference-art"></div><span>CURVED CUFF</span></div><div><div id="approved-art"></div><span>APPROVED 2D</span></div></div><figcaption><span>ONE SHARED DESIGN</span><span>SHAPE · FINISH</span></figcaption></figure>
       <div class="status" aria-live="polite"><span class="status-led"></span><div><strong id="state-label">Standby</strong><span id="state-detail">Raise the dial to select an alien.</span></div></div>
       <div class="operation-controls"><button id="raise-dial" class="primary"><span>01</span> Raise dial <b aria-hidden="true">↑</b></button><button id="rotate-dial" disabled><span>02</span> Rotate selection <b aria-hidden="true">↻</b></button><button id="press-dial" disabled><span>03</span> Press / close <b aria-hidden="true">↓</b></button></div>
       <div class="selection-readout"><span>SELECTED DNA</span><strong id="alien-label">—</strong></div>
-      <details class="model-details"><summary>Model & keyboard controls <span>+</span></summary><p>All surfaces are 3D meshes: a hollow cuff, extruded case and trim, layered bezel, four domed lights, sliding face blades, and a working piston.</p><dl><dt>Orbit</dt><dd>Arrow keys</dd><dt>Raise / close</dt><dd>Enter or Space</dd><dt>Next alien</dt><dd>R</dd><dt>Front view</dt><dd>F</dd></dl><p id="mesh-stats"></p><a class="model-download" href="/assets/omnitrix/models/current-classic-omnitrix.glb" download>Download 3D model · GLB <span>↓</span></a><button id="download-model">Download mesh data · JSON <span>↓</span></button></details>
+      <details class="model-details"><summary>Model & keyboard controls <span>+</span></summary><p>All surfaces are 3D meshes: a hollow cuff, curved body and molded ivory shoulders, layered bezel, four dial lights and a cuff activation button, sliding face blades, and a working piston.</p><dl><dt>Orbit</dt><dd>Arrow keys</dd><dt>Raise / close</dt><dd>Enter or Space</dd><dt>Next alien</dt><dd>R</dd><dt>Front view</dt><dd>F</dd></dl><p id="mesh-stats"></p><button id="download-model">Download mesh data · JSON <span>↓</span></button></details>
     </aside>
   </section>
-  <footer><span>STANDALONE PROTOTYPE</span><span>CHARCOAL · IVORY · LIME</span><span>FRONT ART → SOLID GEOMETRY</span></footer>
+  <footer><span>STANDALONE PROTOTYPE</span><span>CHARCOAL · IVORY · LIME</span><span>CURVED CUFF · INTEGRATED DIAL</span></footer>
 </main>
 <script src="/assets/omnitrix/hero-watch.js"></script>
-<script type="module" src="/assets/omnitrix/current-watch-3d.js"></script>
+<script type="module" src="/assets/omnitrix/current-watch-3d.js?v=layered-crown-v4"></script>
 </body>
 </html>
