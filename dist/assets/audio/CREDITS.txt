@@ -1,0 +1,12 @@
+Ben 10 Theme on Guitar — Niall Stenson
+Source: https://www.youtube.com/watch?v=9a9S8DyNOC4
+Creator: https://www.niallstenson.com
+User-selected recording; excerpt 00:07.111–00:35.675, normalized to -18 LUFS and joined with a 120 ms crossfade.
+Loop duration: 28.444 seconds.
+Original recording and composition rights remain with their respective owners.
+
+Intro-and-loop asset: original opening 00:00–00:07.111 followed by the prepared loop. Web Audio loops from 7.111 seconds, preserving the opening for the first play only. Player gain: 100%.
+
+Playback asset: MP3 at -14 LUFS / -1.2 dBTP for native browser playback. Opening plays once; ended handler restarts at 7.111s. Native player volume 100%.
+
+Louder preview: ben10-guitar-intro-loop-loud.mp3 targets -9 LUFS, with a -0.8 dBTP ceiling; player remains at 100%.

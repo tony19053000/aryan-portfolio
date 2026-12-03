@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #edf2ea; background: #101613; font-family: system-ui, sans-serif; }
+main { max-width: 732px; margin: auto; padding: 34px 26px; }
+h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); font-weight: 550; letter-spacing: -.045em; }
+header p { margin: 9px 0 22px; font-size: 14px; line-height: 1.6; color: #acb9af; }
+figure { margin: 0; border: 1px solid #324138; border-radius: 18px; overflow: hidden; }
+.stage { height: 650px; padding: 25px 8px; display: grid; place-items: center; background: radial-gradient(ellipse at center, #233128, #17201b 70%); }
+.watch { overflow: visible; display: block; width: 100%; height: 100%; min-height: 0; }
+#face-hit, .sector { cursor: pointer; touch-action: manipulation; }
+.projection, .projection-rays, .emitter { opacity: 0; pointer-events: none; transform-origin: 0 0; }
+.projection { filter: drop-shadow(0 15px 7px rgba(0, 0, 0, .32)); }
+.watch[data-projected] .sector { pointer-events: visiblePainted; }
+#rotor { transition: transform .46s cubic-bezier(.22,.78,.19,1); }
+.panel { fill: #adff24; fill-opacity: .09; stroke: #e4ff95; stroke-opacity: .72; stroke-width: 1.4; }
+.sector:nth-child(even) .panel { fill: #6fde0c; fill-opacity: .17; }
+.sector.selected .panel { fill: #82e52d; fill-opacity: .58; stroke: #f1ffb0; stroke-width: 2.5; }
+.portrait { fill: #92eb2e; stroke: #498c14; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.4; pointer-events: none; }
+.detail { fill: none; }
+.selected .portrait { stroke: #ffffd6; fill: #8bd934; filter: url(#head-glow); }
+figcaption, .controls { display: flex; align-items: center; }
+figcaption { justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-top: 1px solid #324138; background: #17201b; }
+.controls { gap: 6px; flex-wrap: wrap; }
+button { min-height: 42px; padding: 0 15px; border-radius: 8px; border: 1px solid #52684e; color: #def7c6; background: #253524; font: 550 13px system-ui, sans-serif; cursor: pointer; }
+button:hover:enabled { background: #364a30; }
+.step { width: 42px; padding: 0; font-size: 18px; }
+button:disabled { opacity: .35; cursor: default; }
+button:focus-visible, a:focus-visible { outline: 2px solid #b9fa7f; outline-offset: 3px; }
+output { margin-left: 6px; font-size: 13px; color: #d5e4ce; }
+a { color: #a7c4aa; font-size: 12px; text-underline-offset: 4px; }
+@media(max-width: 680px) { main { padding: 24px 12px; } .stage { height: min(560px, 141vw); padding: 16px 4px; } figcaption { padding: 12px; } }
+@media(prefers-reduced-motion: reduce) { #rotor { transition: none; } }
+
+/* Parallel to the watch face: a shallow luminous rim supplies depth. */
+.projection-depth { transform: translateY(7px); opacity: .48; }
+.projection-rays > g { opacity: .14; }
+@media(prefers-reduced-motion: no-preference) {
+  .projection-rays > g { animation: projection-breathe 3.2s ease-in-out infinite alternate; }
+}
+@keyframes projection-breathe { from { opacity: .09; } to { opacity: .18; } }

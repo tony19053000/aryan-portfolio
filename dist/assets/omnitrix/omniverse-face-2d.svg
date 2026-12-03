@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 112 336 398" role="img" aria-labelledby="title desc">
+  <title id="title">Omniverse watch — face module</title>
+  <desc id="desc">Front-facing shaded cartoon watch with short continuous white upper and lower case sections, with a charcoal hourglass face, green brackets, pale gray side pods, and three green controls on each side. Transparent background. Static artwork with individually named parts for future animation.</desc>
+  <defs>
+    <linearGradient id="shell-gray" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a1afa6"/><stop offset=".22" stop-color="#edf1e8"/><stop offset=".43" stop-color="#f6f8ef"/><stop offset=".72" stop-color="#cdd7cd"/><stop offset="1" stop-color="#81978a"/></linearGradient>
+    <linearGradient id="hero-green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58ce61"/><stop offset=".24" stop-color="#31bc4c"/><stop offset=".62" stop-color="#20a53d"/><stop offset="1" stop-color="#096e3c"/></linearGradient>
+    <radialGradient id="face-charcoal" cx=".35" cy=".22" r=".85"><stop stop-color="#3a443c"/><stop offset=".6" stop-color="#222d25"/><stop offset="1" stop-color="#101c17"/></radialGradient>
+    <linearGradient id="cap-white" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#a7b7ad"/><stop offset=".24" stop-color="#eff3e9"/><stop offset=".53" stop-color="#e3eae0"/><stop offset="1" stop-color="#98ac9e"/></linearGradient>
+    <linearGradient id="rim-finish" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#78908e"/><stop offset=".34" stop-color="#384d50"/><stop offset=".7" stop-color="#1d3030"/><stop offset="1" stop-color="#667e79"/></linearGradient>
+    <filter id="case-shadow" x="-.15" y="-.15" width="1.3" height="1.35"><feDropShadow dx="0" dy="4" stdDeviation="2" flood-color="#07180f" flood-opacity=".45"/></filter>
+  </defs>
+  <g id="case" stroke="#17291e" stroke-width="2.8" stroke-linejoin="round" filter="url(#case-shadow)">
+    <g id="short-band" stroke="#17291e" stroke-width="2.8" stroke-linejoin="round">
+      <path id="short-band-rails" d="M90 143Q92 125 180 125T270 143L273 159 304 193 310 217 309 403 277 438 273 477Q273 495 180 495T87 477L83 440 51 405 49 217 56 193 87 157Z" fill="url(#hero-green)"/>
+      <path id="short-band-rail-shadow" d="M258 131 270 143 273 159 304 193 310 217 309 403 277 438 273 477Q272 486 256 490L258 432 289 400 291 215 260 179Z" fill="#087748" stroke="none"/>
+      <path id="short-band-white" d="M121 130Q180 123 239 130L236 222 235 400 239 489Q180 497 121 489L125 400 124 222Z" fill="url(#cap-white)"/>
+      <path id="short-band-inner-strips" d="M114 132 123 130 126 220 117 222ZM239 130 247 132 244 222 235 220ZM117 399 126 400 123 490 114 488ZM235 400 244 399 247 488 239 490Z" fill="#15251c" stroke="none"/>
+      <g id="short-band-etching" fill="none" stroke="#7c9787" stroke-width="1.35"><path d="M124 146H143L153 137H211L222 146H238M124 182H141L153 169H209L223 183H237M125 450H143L154 462H208L221 450H237M124 481H144L154 488H209L221 480H238"/></g>
+      <path d="M127 132Q180 127 233 132M126 490Q180 496 234 490" fill="none" stroke="#f5f8eb" stroke-width="1.4" stroke-opacity=".7"/>
+    </g>
+    <path id="case-outline" d="M79 193 108 215Q180 203 252 215L281 193 308 218Q336 309 308 402L281 427 252 405Q180 417 108 405L79 427 52 402Q24 309 52 218Z" fill="url(#hero-green)"/>
+    <path d="M281 193 308 218Q336 309 308 402L281 427 263 412Q286 309 264 207Z" fill="#087748" stroke="none"/>
+    <g id="side-pods" fill="url(#shell-gray)">
+      <path id="left-side-pod" d="M52 218Q73 232 92 261L94 360Q80 385 52 402 24 310 52 218Z"/>
+      <path id="right-side-pod" d="M308 218Q287 232 268 261L266 360Q280 385 308 402 336 310 308 218Z"/>
+      <path d="M308 218Q336 310 308 402L292 387Q312 309 294 232Z" fill="#b3beb7" stroke="none"/>
+      <path d="M52 218Q38 263 39 309" fill="none" stroke="#f3f5ef" stroke-width="3"/>
+    </g>
+    <g transform="translate(0 -14)" id="side-buttons" fill="#2caf47" stroke-width="2">
+      <g id="left-side-buttons"><path id="left-button-top" d="M40 276 65 279 65 298 38 297Z"/><path id="left-button-middle" d="M37 316 65 316 65 337 38 339Z"/><path id="left-button-bottom" d="M40 359 63 358 65 379 43 380Z"/></g>
+      <g id="right-side-buttons"><path id="right-button-top" d="M295 281 320 279 322 300 295 300Z"/><path id="right-button-middle" d="M296 320 323 320 322 343 296 342Z"/><path id="right-button-bottom" d="M295 361 320 360 317 382 294 382Z"/></g>
+      <path d="M313 280 320 279 322 300H314ZM315 320H323L322 343H314ZM312 361 320 360 317 382H310Z" fill="#08784c" stroke="none"/>
+    </g>
+    <g id="face" transform="translate(0 -16)">
+      <path id="face-rim" d="M108 231Q180 219 252 231 274 265 272 315T252 421Q180 432 108 421 86 383 88 315T108 231Z" fill="url(#rim-finish)"/>
+      <path id="face-screen" d="M111 240Q180 225 249 240 267 273 264 315T249 409Q180 425 111 409 93 375 96 315T111 240Z" fill="url(#face-charcoal)" stroke="none"/>
+      <path d="M111 235Q180 224 249 235" fill="none" stroke="#63737a" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(0 -16)" id="brackets" fill="url(#hero-green)">
+      <path id="left-bracket" d="M108 231Q94 234 88 242L128 324 88 403Q91 415 108 421L149 324Z"/>
+      <path id="right-bracket" d="M252 231Q266 234 272 242L232 324 272 403Q269 415 252 421L211 324Z"/>
+      <path d="M108 236 145 324 106 415" fill="none" stroke="#83ec83" stroke-opacity=".6" stroke-width="1.5"/>
+      <path d="M256 237 216 324 256 414" fill="none" stroke="#0b6337" stroke-opacity=".65" stroke-width="2"/>
+      <path d="M93 242 132 324 94 402" fill="none" stroke="#bbe9a5" stroke-opacity=".24" stroke-width="1.4"/>
+    </g>
+  </g>
+</svg>

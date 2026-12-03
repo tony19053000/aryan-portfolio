@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'dist');const context={window:{}};vm.createContext(context);
-for(const name of ['data.js','minimal.js','alien-sprites.js','assets/omnitrix/hero-watch.js','assets/omnitrix/achievement-dial.js','pokemon.js'])vm.runInContext(fs.readFileSync(path.join(out,name),'utf8'),context);
+for(const name of ['data.js','minimal.js','alien-sprites.js','assets/omnitrix/hero-watch.js','assets/omnitrix/hero-watch-3d.js','assets/omnitrix/achievement-dial.js','assets/omnitrix/tools-learning.js','assets/omnitrix/mission-carousel.js','pokemon.js'])vm.runInContext(fs.readFileSync(path.join(out,name),'utf8'),context);
 const template=fs.readFileSync(path.join(__dirname,'index.template.html'),'utf8');
 const app=fs.readFileSync(path.join(out,'app.js'),'utf8');const home=app.match(/function home\(\)\{return `([\s\S]*?)`\}/)[1];
 const note=context.window.PORTFOLIO.sampleContent ? '<aside class="reference-note">Recreation preview · Reference projects and experience are sample content · Personal details pending</aside>' : '';

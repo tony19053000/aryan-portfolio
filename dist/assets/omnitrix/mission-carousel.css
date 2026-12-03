@@ -1,0 +1,323 @@
+.pokemon-theme .bt-missions {
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(36px, 7svh, 76px) 0;
+  overflow: clip;
+}
+.bt-missions > h2 {
+  position: relative;
+  z-index: 3;
+  margin: 0;
+  color: #eaf1da;
+  font: 400 clamp(40px, 4vw, 66px)/1.1 HeroComic, Impact, sans-serif;
+  text-align: center;
+}
+.bt-mission-stage {
+  position: relative;
+  display: grid;
+  width: min(94%, 1540px);
+  margin-inline: auto;
+}
+.bt-mission-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.bt-mission-slide.is-current {
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+.bt-mission-slide.is-entering {
+  animation: mission-enter .8s cubic-bezier(.22,.75,.2,1) both;
+}
+.bt-mission-slide.is-leaving {
+  animation: mission-leave .75s cubic-bezier(.22,.75,.2,1) both;
+}
+@keyframes mission-enter {
+  from { opacity: 0; transform: translateX(100vw); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes mission-leave {
+  from { visibility: visible; opacity: 1; transform: translateX(0); }
+  to { visibility: hidden; opacity: 0; transform: translateX(-100vw); }
+}
+.bt-mission-scene {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(530px, 65svh, 680px);
+  height: 100%;
+  box-sizing: border-box;
+  padding: clamp(84px, 12svh, 134px) 2% 30px;
+  perspective: 1400px;
+}
+.bt-mission-alien {
+  position: absolute;
+  right: 1%;
+  bottom: 12%;
+  width: 30%;
+  height: 83%;
+  object-fit: contain;
+  object-position: right top;
+  opacity: .53;
+  filter: url(#mission-hologram) drop-shadow(0 0 12px #92ed3033);
+  transform: translate(calc(var(--mx) * -12px), calc(var(--my) * -8px));
+  transition: transform .2s ease-out;
+  pointer-events: none;
+}
+.bt-mission-alien.alien-0 { width: 36%; bottom: 8%; height: 84%; }
+.bt-mission-slide:nth-child(even) .bt-mission-alien {
+  left: 3%;
+  right: auto;
+  object-position: left top;
+}
+@media (min-width: 851px) {
+  .bt-mission-slide:nth-child(even) .alien-1 {
+    left: calc(98% - min(75.84%, 1120px) - clamp(90px, 12svh, 126px));
+  }
+  .bt-mission-slide:nth-child(even) .alien-3 { left: 8%; }
+}
+.bt-mission-projector {
+  position: absolute;
+  inset: 14% 2% 7% auto;
+  width: 29%;
+  background: linear-gradient(to top, #77fb291c, transparent 85%);
+  clip-path: polygon(0 0,100% 0,60% 100%,40% 100%);
+  pointer-events: none;
+}
+.bt-mission-slide:nth-child(even) .bt-mission-projector { left: 2%; right: auto; }
+.bt-mission-board {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  gap: clamp(24px, 2.8vw, 48px);
+  width: min(79%, 1120px);
+  min-height: clamp(420px, 48svh, 480px);
+  box-sizing: border-box;
+  padding: clamp(26px, 2.7vw, 46px);
+  border: 1px solid #698450;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #202e25fa, #101e17fd);
+  box-shadow: 0 15px 28px #0005, inset 0 1px #ddffca14;
+  transform: rotateY(calc(var(--mx) * 2deg)) rotateX(calc(var(--my) * -2deg));
+  transition: transform .2s ease-out;
+}
+.bt-mission-slide:nth-child(even) .bt-mission-board { justify-self: end; }
+.bt-mission-preview {
+  overflow: hidden;
+  border: 1px solid #78915a40;
+  border-radius: 9px;
+  background: #0b1711;
+  box-shadow: 0 8px 20px #0004;
+}
+.bt-mission-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  object-position: top;
+}
+.bt-mission-copy h3 {
+  margin: 0 0 16px;
+  color: #f0f7df;
+  font: 400 clamp(32px, 3vw, 50px)/1.08 HeroComic, Impact, sans-serif;
+}
+.bt-mission-copy p {
+  margin: 0 0 20px;
+  color: #c1cfb9;
+  font: 400 clamp(16px, 1.12vw, 19px)/1.55 HeroTech, Arial, sans-serif;
+}
+.bt-mission-tech, .bt-mission-actions, .bt-mission-controls, .bt-mission-dots {
+  display: flex;
+  align-items: center;
+}
+.bt-mission-tech { flex-wrap: wrap; gap: 8px; }
+.bt-mission-tech span {
+  padding: 5px 9px;
+  border: 1px solid #78935044;
+  border-radius: 5px;
+  color: #c7e9a5;
+  font: 500 13px/1.4 HeroTech, Arial, sans-serif;
+}
+.bt-mission-actions { flex-wrap: wrap; gap: 12px 22px; margin-top: 24px; }
+.bt-mission-actions button, .bt-mission-actions a, .bt-mission-controls button {
+  border: 0;
+  padding: 8px 0;
+  color: #c8fa8c;
+  background: none;
+  font: 600 15px/1.4 HeroTech, Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.bt-mission-actions button {
+  padding: 10px 17px;
+  border-radius: 5px;
+  color: #142415;
+  background: #b7f572;
+}
+.bt-mission-controls { justify-content: center; gap: 12px; }
+.bt-mission-controls button { padding: 8px; color: #c3d6b4; font-size: 14px; }
+.bt-mission-dots button { display: grid; place-items: center; padding: 8px 5px; }
+.bt-mission-dots button::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #70925660;
+}
+.bt-mission-dots button[aria-pressed=true]::before { background: #b7f572; }
+.bt-missions :is(button, a):focus-visible { outline: 2px solid #b7f572; outline-offset: 4px; }
+
+@media (max-width: 850px) {
+  .bt-missions > h2 { font-size: clamp(36px, 7vw, 46px); }
+  .bt-mission-stage { width: min(92%, 600px); }
+  .bt-mission-scene { min-height: 0; padding: 130px 0 18px; }
+  .bt-mission-scene .bt-mission-alien {
+    top: 8px;
+    bottom: auto;
+    width: 64%;
+    height: 210px;
+  }
+  .bt-mission-board {
+    grid-template-columns: 1fr;
+    align-self: stretch;
+    align-content: start;
+    gap: 20px;
+    width: 100%;
+    min-height: 0;
+    padding: clamp(18px, 4vw, 28px);
+  }
+  .bt-mission-preview img { aspect-ratio: 2.15; }
+  .bt-mission-copy h3 { margin-bottom: 10px; }
+  .bt-mission-copy p { margin-bottom: 14px; }
+  .bt-mission-actions { margin-top: 16px; }
+  .bt-mission-controls { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-mission-slide { animation: none !important; }
+  .bt-mission-board, .bt-mission-alien { transition: none; transform: none; }
+}
+
+/* Larger background characters, tucked farther beneath the foreground board. */
+.bt-mission-projector {display:none}
+@media(min-width:851px) {
+ .bt-mission-alien {width:42%;height:105%;right:6%;bottom:4%}
+ .bt-mission-alien.alien-0 {width:48%;height:108%;right:5%;bottom:2%}
+ .bt-mission-slide:nth-child(even) .alien-1 {
+  left:calc(98% - min(75.84%,1120px) - clamp(90px,12svh,126px) + 60px);
+  height:110%;width:38%;bottom:3%;
+ }
+ .bt-mission-slide:nth-child(even) .alien-3 {left:14%;height:108%;width:42%;bottom:3%}
+}
+@media(max-width:850px) {
+ .bt-mission-scene .bt-mission-alien {width:78%;height:260px;top:-12px}
+ .bt-mission-slide:nth-child(odd) .bt-mission-alien {right:5%}
+ .bt-mission-slide:nth-child(even) .bt-mission-alien {left:10%}
+}
+
+/* Approved Upgrade study B: enlarge around the body center, above and below the card. */
+@media(min-width:851px) {
+ .bt-mission-slide:nth-child(even) .bt-mission-alien.alien-3 {
+  height:clamp(720px,88.9svh,960px);
+  width:auto;max-width:none;
+  top:50%;bottom:auto;left:25.3%;right:auto;
+  transform:translate(calc(-50% + var(--mx) * -12px),calc(-50% + var(--my) * -8px));
+ }
+}
+@media(min-width:851px) and (prefers-reduced-motion:reduce) {
+ .bt-mission-slide:nth-child(even) .bt-mission-alien.alien-3 {transform:translate(-50%,-50%)}
+}
+
+/* Approved Brainstorm study C: 1.75× around a fixed body center. */
+@media(min-width:851px) {
+ .bt-mission-alien.alien-0 {
+  height:clamp(680px,84.3svh,910px);
+  width:auto;max-width:none;
+  top:50%;bottom:auto;left:74.7%;right:auto;
+  transform:translate(calc(-50% + var(--mx) * -12px),calc(-50% + var(--my) * -8px));
+ }
+}
+@media(min-width:851px) and (prefers-reduced-motion:reduce) {
+ .bt-mission-alien.alien-0 {transform:translate(-50%,-50%)}
+}
+
+/* Approved Chromastone study B. */
+@media(min-width:851px) {
+ .bt-mission-slide:nth-child(even) .bt-mission-alien.alien-1 {
+  height:clamp(720px,88.9svh,960px);width:auto;max-width:none;
+  top:50%;bottom:auto;left:25.3%;right:auto;
+  transform:translate(calc(-50% + var(--mx) * -12px),calc(-50% + var(--my) * -8px));
+ }
+}
+@media(min-width:851px) and (prefers-reduced-motion:reduce) {
+ .bt-mission-slide:nth-child(even) .bt-mission-alien.alien-1 {transform:translate(-50%,-50%)}
+}
+
+/* Approved Clockwork study C: centered 1.75× enlargement. */
+@media(min-width:851px) {
+ .bt-mission-alien.alien-2 {
+  height:clamp(760px,94svh,1015px);width:auto;max-width:none;
+  top:50%;bottom:auto;left:74.7%;right:auto;
+  transform:translate(calc(-50% + var(--mx) * -12px),calc(-50% + var(--my) * -8px));
+ }
+}
+@media(min-width:851px) and (prefers-reduced-motion:reduce) {
+ .bt-mission-alien.alien-2 {transform:translate(-50%,-50%)}
+}
+
+/* Reserve room for the approved full-body sizes instead of clipping their feet. */
+@media(min-width:851px) {
+ .bt-mission-scene {
+  min-height:calc(clamp(760px,94svh,1015px) + 64px);
+  align-items:center;padding:32px 2%;
+ }
+ .bt-mission-alien.alien-0 {
+  left:min(74.7%,calc(100% - clamp(450px,55.74svh,602px) - 18px));
+ }
+ .bt-mission-alien.alien-2 {
+  left:min(74.7%,calc(100% - clamp(311px,38.43svh,415px) - 18px));
+ }
+ .bt-mission-slide:nth-child(even) .bt-mission-alien.alien-3 {
+  left:max(25.3%,calc(clamp(247px,30.48svh,330px) + 18px));
+ }
+}
+
+/* Four diamond selectors stay directly beneath their own project card. */
+.bt-mission-board > .bt-mission-controls {
+ position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);
+ margin:0;gap:0;z-index:4;
+}
+.bt-mission-controls .bt-mission-dots {gap:8px}
+.bt-mission-controls .bt-mission-dots button {padding:10px;min-width:32px;min-height:36px}
+.bt-mission-controls .bt-mission-dots button::before {
+ width:10px;height:10px;border-radius:1px;transform:rotate(45deg);
+ border:1px solid #92b47a;background:transparent;transition:background .2s,box-shadow .2s;
+}
+.bt-mission-controls .bt-mission-dots button[aria-pressed=true]::before {
+ background:#b7f572;border-color:#b7f572;box-shadow:0 0 8px #b7f57244;
+}
+@media(max-width:850px){.bt-mission-scene{padding-bottom:64px}}
+
+/* Quiet progress marks, without diamond outlines or glow. */
+.bt-mission-controls .bt-mission-dots {gap:5px}
+.bt-mission-controls .bt-mission-dots button {min-width:26px;min-height:30px;padding:10px 6px}
+.bt-mission-controls .bt-mission-dots button::before {
+ width:13px;height:2px;transform:none;border:0;border-radius:1px;
+ background:#b4c8a637;box-shadow:none;
+}
+.bt-mission-controls .bt-mission-dots button[aria-pressed=true]::before {
+ background:#bedda28c;border:0;box-shadow:none;
+}
+
+/* A modest heading adjustment, preserving the previous card placement. */
+@media(min-width:851px) {
+ .bt-missions > h2 {transform:translateY(48px)}
+}

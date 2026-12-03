@@ -111,40 +111,59 @@
 .achievement-dial .ad-footer p{font-size:11px;color:#91a283}
 @media(max-width:700px){.achievement-dial .ad-footer p{font-size:9px}.achievement-dial .ad-profile{min-height:40px}}
 
-/* One continuous watch: the exact hero artwork takes over during the zoom. */
-.ad-source-hidden{visibility:hidden!important}
-.achievement-dial .ad-device{position:fixed;z-index:1;width:0;max-width:none;margin:0;left:0;top:0;perspective:none;visibility:hidden;pointer-events:none;will-change:width,left,top}
-.achievement-dial.ad-visible .ad-device{visibility:visible}
-.achievement-dial .ad-watch-clone{width:100%;max-width:none;margin:0;isolation:auto}
-.achievement-dial .ad-watch-clone .hw-device{width:100%;filter:drop-shadow(0 25px 30px #0009)}
-.achievement-dial .ad-watch-clone .hw-device:before,.achievement-dial .ad-watch-clone .hw-device:after,.achievement-dial .ad-watch-clone .hw-light-rays{display:none!important}
-.achievement-dial .ad-watch-clone .hw-face{opacity:var(--ad-face-opacity,0);pointer-events:none}
-.achievement-dial .ad-watch-clone .hw-face,.achievement-dial .ad-watch-clone .hw-bezel,.achievement-dial .ad-watch-clone .hw-blade{transition:none!important}
-.achievement-dial .ad-pop-layer{translate:0 var(--ad-lift,0px)}
-.achievement-dial .ad-alien-screen{position:absolute;left:50%;top:47.52%;width:29%;height:31%;transform:translate(-50%,calc(-50% + var(--ad-lift,0px)));opacity:var(--ad-alien-opacity,0);z-index:3}
-.achievement-dial .ad-alien-screen img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:brightness(0);opacity:0}
-.achievement-dial .ad-alien-screen img.is-active{opacity:1}
-.achievement-dial .ad-flash{position:fixed;z-index:10;inset:0;visibility:hidden;pointer-events:none;opacity:var(--ad-flash,0);background:radial-gradient(ellipse at 28% 48%,#f4ffdb 0%,#d9ff8d 24%,#b2ff38 49%,#72ed12e8 78%,#5ac616dd 100%);mix-blend-mode:screen}
-.achievement-dial.ad-visible .ad-flash{visibility:visible}
+/* The sticky stage receives the shared hero watch surface. */
+.achievement-dial.ad-enhanced .ad-device{position:absolute;inset:0 auto 0 -8%;width:82%;height:100%;max-width:none;margin:0;pointer-events:none;z-index:1}
+.achievement-dial .ad-canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.achievement-dial.ad-model-ready .ad-canvas{opacity:1}
+.achievement-dial .ad-model-fallback{position:absolute;left:30%;top:45%;color:#78946c;font:12px HeroTech,Arial,sans-serif;opacity:0}
+.achievement-dial.ad-model-unavailable .ad-model-fallback{opacity:1}
+.achievement-dial .ad-flash{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:var(--ad-flash,0);background:radial-gradient(ellipse at 32% 48%,#f6ffdc,#c4ff67 30%,#83db2fcc 65%,#55a51b99);mix-blend-mode:screen}
 .achievement-dial .ad-heading,.achievement-dial .ad-footer{z-index:3;position:relative}
 .achievement-dial.ad-enhanced .ad-composition{display:flex;align-items:center;justify-content:flex-end;position:relative;z-index:3}
 .achievement-dial.ad-enhanced .ad-readout{width:40%;margin-left:auto;padding:20px 0 20px 18px}
-.achievement-dial.ad-enhanced .ad-device{width:0}
-.achievement-dial:not(.ad-enhanced) .ad-device{display:none}
+.achievement-dial:not(.ad-enhanced) .ad-device,.achievement-dial:not(.ad-enhanced) .ad-flash{display:none}
 .achievement-dial:not(.ad-enhanced) .ad-readout{width:100%;padding:0}
-@media(max-width:1100px) and (min-width:701px){
- .achievement-dial.ad-enhanced .ad-readout{width:43%;padding-left:15px;background:linear-gradient(90deg,#050b0800,#050b0870 18%,#050b0860)}
- .achievement-dial .ad-number{font-size:clamp(52px,7vw,78px)}
-}
 @media(max-width:700px){
- .achievement-dial.ad-enhanced .ad-composition{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:0;margin-top:5px}
- .achievement-dial.ad-enhanced .ad-readout{width:100%;max-width:none;margin:0;padding:20px 0 0;background:linear-gradient(0deg,#040a08ed 78%,#040a0800)}
- .achievement-dial.ad-enhanced .ad-device{width:0;max-width:none}
- .achievement-dial .ad-heading{text-shadow:0 2px 14px #020703}
- .achievement-dial .ad-number{font-size:clamp(43px,12vw,62px)}
- .achievement-dial.ad-enhanced .ad-records{min-height:220px}
- .achievement-dial .ad-footer{background:#040a08b3}
+ .achievement-dial.ad-enhanced .ad-device{width:125%;height:49%;inset:8% auto auto -21%}
+ .achievement-dial.ad-enhanced .ad-composition{justify-content:flex-end;margin-top:0}
+ .achievement-dial.ad-enhanced .ad-readout{width:100%;max-width:none;padding:18px 0 0;background:linear-gradient(0deg,#040a08f2 76%,#040a0800)}
+ .achievement-dial .ad-track{margin-bottom:12px}
+ .achievement-dial.ad-enhanced .ad-records{min-height:218px}
+ .achievement-dial .ad-number{font-size:clamp(40px,11vw,60px)}
+ .achievement-dial .ad-facts{margin-top:8px}
 }
-@media(prefers-reduced-motion:reduce){
- .achievement-dial .ad-flash,.achievement-dial .ad-device{display:none!important}
+@media(prefers-reduced-motion:reduce){.achievement-dial .ad-device,.achievement-dial .ad-flash{display:none!important}}
+.achievement-dial.ad-enhanced .ad-heading{opacity:var(--ad-heading-reveal,0)}
+@media(min-width:701px) and (max-width:1100px){
+ .achievement-dial.ad-enhanced .ad-device{width:72%;left:-12%}
+ .achievement-dial.ad-enhanced .ad-readout{width:40%}
 }
+
+/* Give the archive's essential record room beside the enlarged watch. */
+@media(min-width:1101px){
+ .achievement-dial.ad-enhanced .ad-device{left:-11%}
+ .achievement-dial.ad-enhanced .ad-readout{width:36%;padding-left:0}
+}
+.achievement-dial.ad-enhanced .ad-records{min-height:260px}
+.achievement-dial .ad-facts{font-size:13px;color:#a8b89c}
+@media(max-width:700px){.achievement-dial.ad-enhanced .ad-records{min-height:190px}}
+
+/* Larger essential archive text. */
+.achievement-dial .ad-platform{font-size:15px}
+.achievement-dial .ad-number{font-size:clamp(55px,7.2vw,100px)}
+.achievement-dial .ad-unit{font-size:clamp(20px,2.1vw,28px)}
+.achievement-dial .ad-detail{font-size:16px}
+.achievement-dial .ad-facts{font-size:15px}
+.achievement-dial .ad-profile{font-size:14px}
+@media(max-width:700px){
+ .achievement-dial .ad-platform{font-size:13px}
+ .achievement-dial .ad-number{font-size:clamp(46px,12vw,66px)}
+ .achievement-dial .ad-unit{font-size:20px}
+ .achievement-dial .ad-detail,.achievement-dial .ad-facts{font-size:14px}
+ .achievement-dial .ad-profile{font-size:13px}
+}
+
+/* Downward activation wash spans the archive-to-skills boundary. */
+.ad-transition-flash{position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:0;mix-blend-mode:normal;background:radial-gradient(ellipse at 32% 63%,#f5ffe0 0%,#ddff98 18%,#adff38 48%,#78ec26 100%);contain:strict}
+@media(prefers-reduced-motion:reduce){.ad-transition-flash{display:none!important}}
+@media print{.ad-transition-flash{display:none!important}}

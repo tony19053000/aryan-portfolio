@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Omniverse · Holographic selector</title>
+  <link rel="stylesheet" href="assets/omnitrix/omniverse-selector.css?v=projection-motion-21">
+  <script defer src="assets/omnitrix/omniverse-ring.js?v=1"></script>
+  <script defer src="assets/omnitrix/omniverse-projection.js?v=1"></script>
+  <script defer src="assets/omnitrix/omniverse-selector.js?v=shared-projection-motion-21"></script>
+</head>
+<body>
+  <main>
+    <header><h1>Omniverse selector</h1><p>Press the watch face to project the dial. Tap a portrait to select an alien.</p></header>
+    <figure>
+      <div class="stage">
+        <svg class="watch" viewBox="-32 8 424 612" aria-hidden="true">
+          <defs>
+            <linearGradient id="plasma" x1="0" y1="1" x2=".85" y2="0" gradientUnits="objectBoundingBox">
+              <stop stop-color="#80f523" stop-opacity=".67"/><stop offset=".46" stop-color="#a3ff24" stop-opacity=".83"/><stop offset="1" stop-color="#c1ff3b" stop-opacity=".93"/>
+            </linearGradient>
+            <radialGradient id="projection-light">
+              <stop stop-color="#d9ffad" stop-opacity=".4"/>
+              <stop offset=".25" stop-color="#a9ff5c" stop-opacity=".2"/>
+              <stop offset="1" stop-color="#83ff35" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="head-glow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.4"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <image href="assets/omnitrix/omniverse-band-2d.svg?v=full-strap-4" x="12" y="8" width="336" height="612" transform="translate(21.6 36.72) scale(.88)"/>
+          <rect id="face-hit" x="85" y="208" width="190" height="200" rx="30" fill="transparent" transform="translate(21.6 36.72) scale(.88)"/>
+          <g transform="translate(180 306)">
+            <circle class="emitter" r="53" fill="url(#projection-light)" pointer-events="none"/>
+            <g class="projection-rays" pointer-events="none">
+              <g fill="#b6ff6b" filter="url(#bloom)">
+                <path d="M-4 0 -109 -85 -85 -109 4 0Z"/>
+                <path d="M-4 0 85 -109 109 -85 4 0Z"/>
+                <path d="M-4 0 -109 85 -85 109 4 0Z"/>
+                <path d="M-4 0 85 109 109 85 4 0Z"/>
+              </g>
+            </g>
+            <g class="projection">
+              <g>
+                <g class="projection-depth" fill="none" pointer-events="none">
+                  <circle r="192" stroke="#85ed32" stroke-width="4"/>
+                  <circle r="124" stroke="#abff55" stroke-width="3"/>
+                </g>
+                <g fill="none" stroke="#c4ff48" filter="url(#bloom)" pointer-events="none">
+                  <circle r="192" stroke-width="6"/><circle r="124" stroke-width="5"/>
+                </g>
+                <circle r="158" fill="none" stroke="url(#plasma)" stroke-width="68" pointer-events="none"/>
+                <g id="rotor"></g>
+                <g fill="none" stroke="#edffab" pointer-events="none">
+                  <circle r="192" stroke-width="2.2"/><circle r="124" stroke-width="2"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <figcaption>
+        <div class="controls">
+          <button type="button" id="toggle" aria-expanded="false" aria-controls="rotor">Open selector</button>
+          <button type="button" class="step" id="previous" aria-label="Previous alien" disabled>←</button>
+          <button type="button" class="step" id="next" aria-label="Next alien" disabled>→</button>
+          <output id="selection" aria-live="polite"></output>
+        </div>
+        <a href="assets/omnitrix/omniverse-band-2d.svg?v=full-strap-4" download>Watch SVG</a>
+      </figcaption>
+    </figure>
+  </main>
+</body>
+</html>

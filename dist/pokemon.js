@@ -2,11 +2,7 @@
   'use strict';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const safeUrl = value => /^(https?:\/\/|\/[^/])/.test(String(value || '')) ? esc(value) : '#';
-  const skillAliens = ["alienx-black", "fourarms", "xlr8", "heatblast", "humungousaur", "echo-echo", "ghostfreak", "stinkfly", "upgrade", "diamondhead", "buzzshock", "benwolf", "grey-matter", "jetray", "wildmutt", "big-chill", "cannonbolt", "wildvine", "shocksquatch", "ripjaws"];
-  const emblem = (kind='omnitrix') => {
-    const shapes={capsule:'<path d="M21 8h22l7 10v28l-7 10H21l-7-10V18Z"/><path d="M14 23h36M14 41h36M24 8v9h16V8M24 56v-9h16v9"/><path d="m32 26 7 6-7 6-7-6Z" fill="currentColor"/>',communicator:'<path d="m21 12 22-4 5 44-22 4Z"/><path d="m25 20 13-2 2 14-13 2Z"/><circle cx="35" cy="43" r="4"/><path d="m14 19-5 5 5 5m38-10 5 5-5 5"/>',terminal:'<path d="M9 12h46v33H9Zm-3 39h52l-4 5H10Z"/><path d="m17 22 6 5-6 5m13 0h13"/><path d="M16 17h32"/>',core:'<path d="m32 7 21 12v26L32 57 11 45V19Z"/><path d="m11 19 21 13 21-13M32 32v25m-12-32 12-7 12 7-12 8Z"/><circle cx="32" cy="18" r="3" fill="currentColor"/>',omnitrix:'<circle cx="32" cy="32" r="27"/><path d="M19 14h26L36 32l9 18H19l9-18Z" fill="currentColor"/>',electric:'<path d="M36 7 15 36h16l-4 21 22-30H33Z"/>',fire:'<path d="M34 7c4 15 16 18 16 31a18 18 0 1 1-36 0c0-10 7-16 11-21 0 8 4 10 6 10 4-7 4-13 3-20Z"/>',water:'<path d="m32 7 17 25a20 20 0 1 1-34 0Z"/>',grass:'<path d="M13 49C6 23 31 10 53 11c1 26-12 46-36 40m2-3 24-25"/>',container:'<path d="M10 19h44v31H10Zm0 11h44M21 19v31m11-31v31m11-31v31"/>',nodes:'<circle cx="32" cy="12" r="6"/><circle cx="13" cy="47" r="6"/><circle cx="51" cy="47" r="6"/><path d="m29 18-13 23m19-23 13 23M19 47h26"/>',relay:'<path d="M11 17h42M11 32h42M11 47h42"/><circle cx="23" cy="17" r="5"/><circle cx="42" cy="32" r="5"/><circle cx="28" cy="47" r="5"/>',cloud:'<path d="M17 47a12 12 0 0 1-2-24 18 18 0 0 1 34-1 13 13 0 0 1-1 25Z"/>',scanner:'<circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="12"/><path d="M32 32 49 15M32 5v8M5 32h8m38 0h8M32 51v8"/>',database:'<ellipse cx="32" cy="13" rx="21" ry="8"/><path d="M11 13v36c0 11 42 11 42 0V13M11 31c0 11 42 11 42 0"/>',power:'<path d="M27 7h10v7h12v42H15V14h12Z"/><path d="m35 23-12 15h10l-4 12 13-17H32Z"/>',automation:'<path d="m32 7 6 8 10-1 2 10 7 8-7 8-2 10-10-1-6 8-6-8-10 1-2-10-7-8 7-8 2-10 10 1Z"/><circle cx="32" cy="32" r="10"/>'};
-    return `<svg class="bt-device-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[kind]||shapes.omnitrix}</svg>`;
-  };
+  const skillAliens = ["alienx-black", "fourarms", "xlr8", "heatblast", "humungousaur", "echo-echo", "ghostfreak", "stinkfly", "upgrade", "diamondhead", "buzzshock", "benwolf", "grey-matter", "jetray", "wildmutt", "big-chill", "cannonbolt", "wildvine", "shocksquatch", "ripjaws", "goop"];
   // Reference timing: charge, quarter-turn the bezel, pinch, then open the diamond.
   // Each tool cycles three specimens; the closing phase adapts the clip into a loop.
   const omnitrixToken = (alien, index) => {
@@ -53,9 +49,36 @@
   const projects = () => (data().projects || []).filter(project => !project.hidden);
   const tech = (items, prefix = '') => `<div class="pk-tech">${(items || []).map(item => `<span class="pk-pixel">${prefix}${esc(item)}</span>`).join('')}</div>`;
   const action = (label, className='') => `<button type="button" class="pk-pixel pk-button ${className}" data-personal="${esc(label)}">${esc(label)}</button>`;
+  const ongcNotes = [
+    { title: 'Budget analysis', scene: 'site', detail: 'Analyzed budgets, expenditure, and project costs using SQL.' },
+    { title: 'Project dashboards', scene: 'dashboard', detail: 'Built dashboards to track spending, utilization, and project performance.' },
+    { title: 'Cost reporting', scene: 'report', detail: 'Reported cost overruns, spending trends, and budget allocation to support budgeting decisions.' }
+  ];
+  const experienceReel = (job, index) => {
+    const id = `field-reel-${index}`;
+    const entries = job.bullets || job.details || [];
+    const [company, asset] = job.company === 'ONGC Tripura Asset' ? ['ONGC', 'Tripura Asset'] : [job.company];
+    return `<article class="bt-reel" aria-labelledby="${id}-company">
+      <header class="bt-reel-mast">
+        <h3 id="${id}-company">${esc(company)}${asset ? ` <span>${esc(asset)}</span>` : ''}</h3>
+        <p class="bt-reel-role">${esc(job.role)}</p>
+        <p class="bt-reel-date">${esc(job.dates || job.duration)}</p>
+        ${job.tech?.length ? `<div class="bt-reel-methods"><h4>Tools &amp; methods</h4><ul>${job.tech.map(item => `<li>${esc(item)}</li>`).join('')}</ul></div>` : ''}
+      </header>
+      ${entries.length ? `<div class="bt-reel-notes">${entries.map((detail, frame) => {
+          const note = job.id === 'ongc' && ongcNotes[frame];
+          return `<div class="bt-reel-note">
+            ${note ? `<svg class="bt-reel-note-art" viewBox="0 0 580 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="/assets/omnitrix/field-reel.svg#${note.scene}"/></svg><h4>${esc(note.title)}</h4>` : ''}
+            <p>${esc(note?.detail || detail)}</p>
+          </div>`;
+        }).join('')}</div>` : ''}
+    </article>`;
+  };
   window.renderPokemon = () => {
     const d = data();
-    const skills = (d.skillCards || []).map(name => [name,0,'SKILL']);
+    const skillNames=[...(d.skillCards || [])];
+    if(!skillNames.includes('Docker'))skillNames.push('Docker');
+    const skills = skillNames.map(name => [name,0,'SKILL']);
     const tools = [['Docker','Way Big'],['Git / GitHub','Swampfire'],['Postman','Brainstorm'],['Jupyter','Chromastone'],['Prisma','Waterhazard'],['Groq','Way Big']];
     const first = esc(d.firstName || 'Aryan');
     const experience = d.experiences || [];
@@ -68,7 +91,7 @@
       </nav>
       <main id="main-content" class="pk-main">
         <section class="pk-hero bt-watch-hero" aria-labelledby="pk-challenger">
-          <div class="bt-hero-watch-slot">${window.renderHeroWatch ? window.renderHeroWatch(d) : ''}</div>
+          <div class="bt-hero-watch-slot">${window.renderHeroWatch3D ? window.renderHeroWatch3D(d) : ''}</div>
           <div class="pk-intro">
             <p class="bt-hero-identity">IT’S HERO TIME.</p>
             <h1 id="pk-challenger">${esc(d.name || 'Aryan Kumar')}</h1>
@@ -78,21 +101,88 @@
           </div>
         </section>
         ${window.renderAchievementDial ? window.renderAchievementDial(d) : ''}
-        <section class="pk-section" aria-labelledby="pk-skills"><h2 id="pk-skills" class="pk-section-title pk-sketch">Omnitrix Arsenal</h2><div class="pk-skills">${skills.map(([name,id,level],index) => `<div class="pk-skill"><span class="pk-level pk-pixel">${level}</span><canvas class="pk-alien-sprite" data-alien="${skillAliens[index]}" width="512" height="768" role="img" aria-label="${esc(window.ALIEN_SPRITES?.[skillAliens[index]]?.name || 'Alien')} animated sprite"></canvas><h3 class="pk-sketch${name.length > 20 ? ' pk-skill-long-label' : ''}">${name}</h3></div>`).join('')}</div></section>
-        <section class="pk-section" aria-labelledby="pk-experience"><h2 id="pk-experience" class="pk-section-title pk-sketch">Mission Log (Experience)</h2><div class="pk-timeline">${experience.map((ex,i) => `<div class="pk-timeline-stop"><span class="pk-map-dot" aria-hidden="true"></span><details class="pk-experience" open><summary><div class="pk-experience-top"><div><h3 class="pk-sketch">${esc(ex.company)}</h3><span class="pk-role pk-pixel">${esc(ex.role)}</span></div><span class="pk-date pk-pixel">${esc(ex.dates || ex.duration)}</span></div><p>${esc(ex.summary || ex.task)}</p><span class="pk-expand pk-pixel">MISSION DETAILS ↕</span></summary><div class="pk-experience-details"><ul>${(ex.bullets || ex.details || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul>${tech(ex.tech)}</div></details></div>`).join('')}</div></section>
-        <section class="pk-section pk-inventory"><div><h2 id="pk-tech-kit" class="pk-sketch">Omnitrix Tool Index</h2><div class="pk-tools bt-tech-kit" role="list" aria-labelledby="pk-tech-kit">${tools.map(([name,alien],index) => `<div class="bt-kit-item" role="listitem"><button type="button" class="bt-token-control" style="--token-delay:-${index * 1.13}s" aria-label="Hold alien selection for ${name}" aria-pressed="false" data-token-reveal>${omnitrixToken(alien,index)}</button><span class="pk-pixel">${name}</span></div>`).join('')}</div></div><div><h2 id="pk-achievements" class="pk-sketch">Leadership</h2><div class="pk-encounters" role="list" aria-labelledby="pk-achievements">${(d.achievements||[]).slice(3).map((item,index) => `<div class="pk-achievement" role="listitem"><span class="pk-achievement-icon" aria-hidden="true">${emblem('nodes')}</span><span class="pk-achievement-copy">${String(item).split(/(\d[\d,]*\+?)/).map((part,partIndex) => partIndex === 1 ? `<strong>${esc(part)}</strong>` : esc(part)).join('')}</span></div>`).join('')}</div></div></section>
-        <section class="pk-project-section" aria-labelledby="pk-projects"><h2 id="pk-projects" class="pk-section-title pk-sketch">Mission Archives</h2><div class="pk-projects">${projects().map((p,i) => `<article class="pk-project"><div class="pk-project-meta pk-pixel"><span>MISSION ${String(i+1).padStart(2,'0')}</span><span>ARCHIVED</span></div><div class="pk-project-image">${p.image ? `<img src="${safeUrl(p.image)}" alt="${esc(p.imageAlt || p.name)}" loading="lazy">` : `<p style="color:white">${esc(p.previewNote)}</p>`}</div><h3 class="pk-sketch"><button type="button" class="pk-project-trigger" data-project="${i}" aria-label="Explore ${esc(p.name)} project">${esc(p.name)}</button></h3><p>${esc(p.description)}</p>${tech(p.tech)}<p>${esc(p.previewNote)}</p><div class="bt-project-actions"><button type="button" data-project="${i}" class="pk-pixel">MISSION BRIEF ↗</button>${p.demo ? `<a href="${safeUrl(p.demo)}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>` : `<a href="${safeUrl(p.source || p.link)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`}</div></article>`).join('')}</div></section>
-        <section class="pk-section bt-certifications" aria-labelledby="pk-certifications"><h2 id="pk-certifications" class="pk-section-title pk-sketch">Learning Archives</h2><div class="bt-cert-grid">${(d.certifications||[]).map((item,i)=>`<div class="bt-certificate"><span class="pk-pixel">FILE 0${i+1} / CERTIFICATION</span><h3>${esc(item)}</h3></div>`).join('')}</div></section>
+        <section class="pk-section bt-skills-section" aria-labelledby="pk-skills"><h2 id="pk-skills" class="pk-section-title pk-sketch">Omnitrix Arsenal</h2><div class="pk-skills">${skills.map(([name,id,level],index) => `<div class="pk-skill"><span class="pk-level pk-pixel">${level}</span><canvas class="pk-alien-sprite" data-alien="${skillAliens[index]}" width="512" height="768" role="img" aria-label="${esc(window.ALIEN_SPRITES?.[skillAliens[index]]?.name || 'Alien')} animated sprite"></canvas><h3 class="pk-sketch${name.length > 20 ? ' pk-skill-long-label' : ''}">${name}</h3></div>`).join('')}</div></section>
+        <section id="pk-experience" class="pk-section bt-field-log" aria-labelledby="pk-experience-heading">
+          <div class="bt-experience-casing">
+            <div class="bt-casing-rail"><h2 id="pk-experience-heading" class="bt-reel-heading">Field experience</h2><i aria-hidden="true"></i></div>
+            <div class="bt-casing-interior">${experience.map(experienceReel).join('')}</div>
+            <div class="bt-casing-shutters" aria-hidden="true"><div class="bt-casing-shutter"><span></span></div><div class="bt-casing-shutter"><span></span></div><div class="bt-casing-shutter"><span></span></div></div>
+          </div>
+        </section>
+        <section class="pk-section pk-inventory bt-tools-learning" aria-labelledby="bt-tools-learning-title">
+          <header class="bt-tools-learning-heading"><h2 id="bt-tools-learning-title">Tools &amp; Certifications</h2></header>
+          <div class="bt-tool-bank"><h3 id="pk-tech-kit" class="bt-bank-heading">Tool Index</h3><div class="pk-tools bt-tech-kit" role="list" aria-label="Tools">${tools.map(([name,alien],index) => `<div class="bt-kit-item" role="listitem"><button type="button" class="bt-token-control" style="--token-delay:-${index * 1.13}s" aria-label="Hold alien selection for ${name}" aria-pressed="false" data-token-reveal>${omnitrixToken(alien,index)}</button><span class="pk-pixel">${name}</span></div>`).join('')}</div></div>
+          <div id="pk-achievements" class="bt-learning">
+            <div class="bt-archive-display">
+              ${window.renderArchiveWatch()}
+              <div class="bt-archive-files">
+                <h3 id="pk-certifications" class="bt-bank-heading">Certifications</h3>
+                <ol class="bt-archive-roll" aria-labelledby="pk-certifications">${(d.certifications || []).map(item => `<li>${esc(item)}</li>`).join('')}</ol>
+              </div>
+            </div>
+          </div>
+        </section>
+        ${window.renderMissionCarousel(projects())}
       </main>
       <footer class="pk-footer"><h2 class="pk-sketch">Ready for the next mission?</h2><p class="pk-pixel">Open comms for Python backend development, full-stack applications, applied AI, and data analytics.</p><div class="pk-footer-actions"><button type="button" data-contact class="pk-footer-contact pk-pixel">LET'S TALK</button>${d.socials?.linkedin ? action('LinkedIn') : '<span class="pk-pixel">LinkedIn — coming soon</span>'}${action('GitHub')}</div><small class="pk-pixel">© ${new Date().getFullYear()} ${first.toUpperCase()}. OMNITRIX ONLINE. ENGINEERED ON EARTH.</small></footer>
       <dialog class="pk-dialog" aria-labelledby="pk-dialog-title"><div class="pk-dialog-content"></div></dialog>
     </div>`;
   };
+  let stopFieldNotes = () => {};
+  const initFieldNotes = root => {
+    stopFieldNotes();
+    const casings = [...root.querySelectorAll('.bt-experience-casing')];
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches || !Element.prototype.animate) return () => {};
+    const controller=new AbortController();
+    let frame=0;
+    const tracks=casings.map(casing=>{
+      casing.classList.add('is-armed');
+      const create=(node,keyframes,options)=>{
+        const animation=node.animate(keyframes,{...options,fill:'both'});
+        animation.pause();animation.currentTime=0;return animation;
+      };
+      const animations=[create(casing,[{transform:'translateX(-100vw)'},{transform:'translateX(0)'}],{duration:720,easing:'cubic-bezier(.18,.8,.25,1)'})];
+      casing.querySelectorAll('.bt-casing-shutter').forEach((shutter,index)=>{
+        animations.push(create(shutter,[{transform:'translateX(0)'},{transform:'translateX(-103%)'}],{duration:1050+index*110,delay:1020,easing:'cubic-bezier(.65,0,.25,1)'}));
+      });
+      return {casing,section:casing.closest('.bt-field-log'),animations,progress:0};
+    });
+    const render=()=>{
+      frame=0;
+      tracks.forEach(track=>{
+        const {casing,section,animations}=track;
+        const entry=innerHeight*.85;
+        const progress=track.progress=Math.max(track.progress,Math.max(0,Math.min(1,(entry-section.getBoundingClientRect().top)/Math.max(1,entry))));
+        animations.forEach(animation=>animation.currentTime=progress*2300);
+        casing.dataset.openProgress=progress.toFixed(3);
+      });
+    };
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(render);};
+    window.addEventListener('scroll',schedule,{passive:true,signal:controller.signal});
+    window.addEventListener('resize',schedule,{passive:true,signal:controller.signal});
+    const observer=new ResizeObserver(schedule);tracks.forEach(({section})=>observer.observe(section));
+    const settle=()=>{
+      controller.abort();observer.disconnect();cancelAnimationFrame(frame);
+      tracks.forEach(({casing,animations})=>{
+        animations.forEach(animation=>animation.cancel());casing.classList.remove('is-armed');delete casing.dataset.openProgress;
+      });
+    };
+    const onMotionChange=()=>{if(motion.matches)stopFieldNotes();};
+    motion.addEventListener('change',onMotionChange);
+    render();
+    stopFieldNotes=()=>{settle();motion.removeEventListener('change',onMotionChange);};
+    return stopFieldNotes;
+  };
   window.initPokemon = () => {
     const root = document.querySelector('.pokemon-theme');
     if (!root) return () => {};
+    const stopMusic = window.initBen10Music?.(root);
+    const stopLearning = window.initToolsLearning(root);
+    const stopMissions = window.initMissionCarousel(root);
+    const stopExperience = initFieldNotes(root);
     const stopAlienSprites = window.startAlienSprites?.(root);
-    const stopHeroWatch = window.initHeroWatch?.(root);
+    const stopHeroWatch = window.initHeroWatch3D?.(root);
     const stopHeroMotion = window.initHeroMotion?.(root);
     const stopAchievementDial = window.initAchievementDial?.(root);
     const stopTransformationBackground = window.initTransformationBackground?.(root);
@@ -142,6 +232,6 @@
       if(event.shiftKey && document.activeElement === first){event.preventDefault();last.focus();}
       else if(!event.shiftKey && document.activeElement === last){event.preventDefault();first.focus();}
     });
-    return () => {stopAchievementDial?.();stopTransformationBackground?.();stopHeroMotion?.();stopHeroWatch?.();stopAlienSprites?.();closeDialog(); controller.abort();};
+    return () => {stopMusic?.();stopMissions();stopLearning();stopExperience();stopAchievementDial?.();stopTransformationBackground?.();stopHeroMotion?.();stopHeroWatch?.();stopAlienSprites?.();closeDialog(); controller.abort();};
   };
 })();

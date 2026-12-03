@@ -4,11 +4,6 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const clamp = value => Math.max(0, Math.min(1, value));
   const ease = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
-  const roster = ['brainstorm', 'chromastone', 'swampfire', 'waterhazard'];
-  const art = data => typeof window.renderHeroWatch === 'function'
-    ? window.renderHeroWatch(data).replace('data-hero-watch', 'data-ad-watch-clone').replace('class="hero-watch', 'class="hero-watch ad-watch-clone')
-    : '';
-
   window.renderAchievementDial = (data = window.PORTFOLIO || {}) => {
     const id = `achievement-dial-${++instance}`;
     const stats = data.competitiveProgramming || [];
@@ -16,21 +11,19 @@
     const cc = stats.find(item => item.platform === 'CodeChef') || {};
     const cf = stats.find(item => item.platform === 'Codeforces') || {};
     const records = [
-      {name:'Across the platforms', number:'800+', unit:'DSA problems solved', detail:'Algorithms, data structures, and a habit of showing up.', facts:['3 coding platforms', 'One problem at a time']},
-      {name:'LeetCode', number:lc.solved || '300+', unit:'problems solved', detail:'Building fluency in algorithms and data structures.', facts:['Practice', 'Problem solving'], url:lc.url},
-      {name:'CodeChef', number:cc.rank || '3-Star', unit:`${cc.rating || '1780+'} rating`, detail:'Global rank 31 · Division 4, Round 187', facts:[`${cc.solved || '300+'} solved`, 'Competitive programming'], url:cc.url},
-      {name:'Codeforces', number:cf.rank || 'Pupil', unit:`${cf.rating || '1340+'} rating`, detail:'Global rank 1,368 · Round 1028', facts:[`${cf.solved || '200+'} solved`, 'Competitive programming'], url:cf.url}
+      {name:'Competitive programming', number:'800+', unit:'DSA problems solved', detail:'LeetCode · CodeChef · Codeforces', facts:[]},
+      {name:'LeetCode', number:lc.solved || '300+', unit:'problems solved', detail:'', facts:[], url:lc.url},
+      {name:'CodeChef', number:cc.rank || '3-Star', unit:`${cc.rating || '1780+'} rating`, detail:'Global rank 31 · Division 4, Round 187', facts:[`${cc.solved || '300+'} problems solved`], url:cc.url},
+      {name:'Codeforces', number:cf.rank || 'Pupil', unit:`${cf.rating || '1340+'} rating`, detail:'Global rank 1,368 · Round 1028', facts:[`${cf.solved || '200+'} problems solved`], url:cf.url}
     ];
     return `<section id="pk-records" class="achievement-dial" data-achievement-dial aria-labelledby="${id}-heading">
-      <div class="ad-device" aria-hidden="true">${art(data)}<div class="ad-alien-screen">${roster.map((alien,i) => `<img class="ad-specimen${i ? '' : ' is-active'}" data-ad-specimen="${i}" src="/assets/aliens/tokens/${alien}.png" alt="" width="178" height="206">`).join('')}</div></div><div class="ad-flash" aria-hidden="true"></div>
-      <div class="ad-sticky"><div class="ad-scene">
-        <header class="ad-heading"><p class="ad-eyebrow">THE COMPETITIVE RECORD</p><h2 id="${id}-heading">Practice. <span>Under pressure.</span></h2></header>
+      <div class="ad-sticky"><div class="ad-device" aria-hidden="true"><p class="ad-model-fallback">Achievement archive</p></div><div class="ad-flash" aria-hidden="true"></div><div class="ad-scene">
+        <header class="ad-heading"><h2 id="${id}-heading">Achievement <span>archive.</span></h2></header>
         <div class="ad-composition">
-          <div class="ad-readout"><div class="ad-track" aria-hidden="true">${records.map((_,i) => `<span class="${i ? '' : 'is-active'}" data-ad-marker="${i}"><i></i>0${i+1}</span>`).join('')}</div>
-            <div class="ad-records">${records.map((record,index) => `<article class="ad-record${index ? '' : ' is-active'}" data-ad-record="${index}" aria-label="${esc(record.name)}"><p class="ad-platform">${esc(record.name)}</p><h3 class="ad-number">${esc(record.number)}</h3><p class="ad-unit">${esc(record.unit)}</p><p class="ad-detail">${esc(record.detail)}</p><ul class="ad-facts">${record.facts.map(fact=>`<li>${esc(fact)}</li>`).join('')}</ul>${/^https?:\/\//.test(record.url || '') ? `<a class="ad-profile" href="${esc(record.url)}" target="_blank" rel="noopener noreferrer">View ${esc(record.name)} profile <span aria-hidden="true">↗</span><span class="ad-sr"> (opens in a new tab)</span></a>` : '<p class="ad-overview-note">Scroll to explore the record <span aria-hidden="true">↓</span></p>'}</article>`).join('')}</div>
+          <div class="ad-readout">
+            <div class="ad-records">${records.map((record,index) => `<article class="ad-record${index ? '' : ' is-active'}" data-ad-record="${index}" aria-label="${esc(record.name)}"><p class="ad-platform">${esc(record.name)}</p><h3 class="ad-number">${esc(record.number)}</h3><p class="ad-unit">${esc(record.unit)}</p>${record.detail ? `<p class="ad-detail">${esc(record.detail)}</p>` : ''}${record.facts.length ? `<ul class="ad-facts">${record.facts.map(fact=>`<li>${esc(fact)}</li>`).join('')}</ul>` : ''}${/^https?:\/\//.test(record.url || '') ? `<a class="ad-profile" href="${esc(record.url)}" target="_blank" rel="noopener noreferrer">View ${esc(record.name)} profile <span aria-hidden="true">↗</span><span class="ad-sr"> (opens in a new tab)</span></a>` : ''}</article>`).join('')}</div>
           </div>
         </div>
-        <footer class="ad-footer"><p>${esc(data.historicalStatsNote || 'Ratings, ranks, and solved counts are historical resume figures.')}</p><span class="ad-scroll-note" aria-hidden="true">SCROLL TO SELECT <span>↓</span></span></footer>
       </div></div>
     </section>`;
   };
@@ -41,116 +34,130 @@
       section._adCleanup?.();
       const controller = new AbortController();
       const media = matchMedia('(prefers-reduced-motion: reduce), (max-height: 520px)');
-      const source = document.querySelector('[data-hero-watch]');
-      const device = section.querySelector('.ad-device');
-      const clone = section.querySelector('[data-ad-watch-clone]');
       const records = [...section.querySelectorAll('[data-ad-record]')];
-      const specimens = [...section.querySelectorAll('[data-ad-specimen]')];
       const markers = [...section.querySelectorAll('[data-ad-marker]')];
       const sticky = section.querySelector('.ad-sticky');
-      const bezel = clone?.querySelector('.hw-bezel');
-      const face = clone?.querySelector('.hw-face');
-      const dial = bezel?.parentElement;
-      // A wrapper preserves every path and original SVG transform exactly.
-      if (dial && !dial.parentElement.classList.contains('ad-pop-layer')) {
-        const wrapper = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        wrapper.setAttribute('class', 'ad-pop-layer');
-        dial.parentElement.insertBefore(wrapper, dial); wrapper.append(dial);
-      }
-      let frame = 0, visible = true, current = -1, destroyed = false, taken = false;
-      let baseTurn = 0, wasOpen = true, startGeometry = null;
-      const props = ['--ad-lift','--ad-alien-opacity','--ad-face-opacity','--ad-flash','--ad-progress'];
+      const device=section.querySelector('.ad-device');
+      const flashLayer=section.querySelector('.ad-flash');
+      flashLayer.classList.add('ad-transition-flash');
+      document.body.append(flashLayer);
+      let lastScroll=window.scrollY,scrollDirection=0,previousProgress=0,activationArmed=true,activationPlayed=false,transitioning=false,activationFrame=0,activationFade,holdTimer,scrollLocked=false,lockedY=0;
+      const skills=root.querySelector('#pk-skills')?.closest('section');
+      const cancelActivation=()=>{
+        cancelAnimationFrame(activationFrame);clearTimeout(holdTimer);activationFade?.cancel();activationFade=null;transitioning=false;
+        scrollLocked=false;section.dataset.scrollLock='false';flashLayer.dataset.phase='idle';
+      };
+      const activateSkills=()=>{
+        if(!skills||transitioning||activationPlayed)return;
+        activationArmed=false;activationPlayed=true;transitioning=true;scrollLocked=true;lockedY=window.scrollY;
+        section.dataset.scrollLock='true';flashLayer.dataset.phase='glow';
+        flashLayer.style.opacity='1';flashLayer.dataset.active='true';
+        // Paint an opaque frame before moving the document underneath it.
+        activationFrame=requestAnimationFrame(()=>{
+          activationFrame=requestAnimationFrame(()=>{
+            if(destroyed||!transitioning)return;
+            lockedY=skills.getBoundingClientRect().top+window.scrollY;
+            window.scrollTo({top:lockedY,behavior:'instant'});
+            activationFade=flashLayer.animate([{opacity:1,offset:0},{opacity:1,offset:.25},{opacity:0,offset:1}],{duration:650,fill:'forwards'});
+            activationFade.onfinish=()=>{
+              activationFade.cancel();activationFade=null;clearFlash();
+              flashLayer.dataset.phase='hold';
+              // Briefly hold the complete grid on the first transition only.
+              holdTimer=setTimeout(()=>{cancelActivation();schedule();},750);
+            };
+          });
+        });
+      };
+      const clearFlash=()=>{flashLayer.style.opacity='0';flashLayer.dataset.active='false';};
+      clearFlash();
+      const hero=root.querySelector('[data-hero-watch-3d]')?._heroWatch3D;
+      let shared,viewer,destroyed=false,failed=false,frame=0,current=-1,progress=0;
       const select = index => {
-        if (current === index) return;
-        current = index;
-        [records, specimens, markers].forEach(items => items.forEach((item,i) => item.classList.toggle('is-active', i === index)));
-      };
-      const release = () => {
-        source?.classList.remove('ad-source-hidden');
-        section.classList.remove('ad-visible'); taken = false; startGeometry = null;
-      };
-      const take = (sectionRect, vh) => {
-        if (!source || !clone) return;
-        const sourceDevice = source.querySelector('.hw-device') || source;
-        const rect = sourceDevice.getBoundingClientRect();
-        const elapsed = .9 * vh - sectionRect.top;
-        startGeometry = {left:rect.left, top:rect.top + elapsed, width:rect.width};
-        wasOpen = source.classList.contains('hw-is-open');
-        clone.classList.toggle('hw-is-open', wasOpen);
-        const sourceBezel = source.querySelector('.hw-bezel');
-        const match = (sourceBezel?.style.transform || '').match(/rotate\(([-\d.]+)deg\)/);
-        baseTurn = match ? Number(match[1]) : 0;
-        const sourcePanels = [...source.querySelectorAll('[data-hw-panel]')];
-        clone.querySelectorAll('[data-hw-panel]').forEach((panel,i) => {panel.hidden = sourcePanels[i]?.hidden ?? i !== 0;});
-        source.classList.add('ad-source-hidden');
-        taken = true;
+        if(current===index)return;
+        current=index;
+        records.forEach((record,i)=>{record.classList.toggle('is-active',i===index);record.inert=!media.matches&&!failed&&i!==index;});
+        markers.forEach((marker,i)=>marker.classList.toggle('is-active',i===index));
+        section.dataset.record=String(index);
       };
       const update = () => {
-        frame = 0;
-        if (destroyed || media.matches) return;
-        const rect = section.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const active = rect.top < .9 * vh && rect.bottom > 0;
-        if (!active) { release(); return; }
-        if (!taken) take(rect, vh);
-        section.classList.add('ad-visible');
-        const entry = ease((.9 * vh - rect.top) / (.9 * vh));
-        const narrow = window.innerWidth <= 700;
-        const width = narrow ? Math.min(vh * 1.03, window.innerWidth * 1.9) : vh * 1.55;
-        const target = {width, left: -width * (narrow ? .32 : .24), top: (narrow ? vh * .34 : vh * .5) - width * (705 / 740) / 2};
-        const start = startGeometry || target;
-        const mix = (a,b) => a + (b-a)*entry;
-        const exitOffset = Math.min(0, rect.bottom - vh);
-        device.style.width = `${mix(start.width,target.width)}px`;
-        device.style.left = `${mix(start.left,target.left)}px`;
-        device.style.top = `${mix(start.top,target.top) + exitOffset}px`;
-        const progress = clamp(-rect.top / Math.max(1, rect.height - sticky.offsetHeight));
-        const turns = [.24,.45,.66].reduce((sum,point) => sum + ease((progress-point)/.075),0);
-        select(Math.min(3, Math.floor(turns+.5)));
-        const reveal = ease((entry-.38)/.46);
-        const lift = ease((entry-.65)/.35) * (1-ease((progress-.875)/.06));
-        const flash = ease((progress-.925)/.025) * (1-ease((progress-.96)/.04));
-        clone?.classList.toggle('hw-is-open', entry > .45 || wasOpen);
-        if (bezel) bezel.style.transform = `rotate(${baseTurn-turns*90}deg)`;
-        section.style.setProperty('--ad-lift', `${-lift*22}px`);
-        section.style.setProperty('--ad-alien-opacity', reveal.toFixed(4));
-        section.style.setProperty('--ad-face-opacity', (1-reveal).toFixed(4));
-        section.style.setProperty('--ad-flash', flash.toFixed(4));
-        section.style.setProperty('--ad-progress', `${progress}`);
+        frame=0;if(destroyed||media.matches||failed)return;
+        const rect=section.getBoundingClientRect();
+        // Let the moving watch clear the title before revealing the archive.
+        const headingReveal=ease((innerHeight*.20-rect.top)/(innerHeight*.20));
+        section.style.setProperty('--ad-heading-reveal',String(headingReveal));
+        const rawProgress=-rect.top/Math.max(1,rect.height-sticky.offsetHeight);
+        const scrollDelta=window.scrollY-lastScroll;
+        if(Math.abs(scrollDelta)>.5)scrollDirection=Math.sign(scrollDelta);
+        lastScroll=window.scrollY;
+        progress=clamp(rawProgress);
+        const index=Math.min(3,Math.floor(clamp((progress-.10)/.76)*4));
+        select(index);
+        if(viewer&&!shared.destroyed){
+          const scroll=window.scrollY,entryEnd=rect.top+scroll;
+          if(scroll<=0){shared.restore();}
+          else if(rect.top>0){
+            // Both ends use document geometry: the source placeholder stays in
+            // the hero while this exact canvas travels to the pinned stage.
+            const source=shared.home.getBoundingClientRect(),target=device.getBoundingClientRect(),stage=sticky.getBoundingClientRect();
+            const t=ease(scroll/Math.max(1,entryEnd)),mix=(a,b)=>a+(b-a)*t;
+            shared.claim('transition');
+            Object.assign(shared.surface.style,{
+              left:`${mix(source.left,target.left)}px`,top:`${mix(source.top+scroll,target.top-stage.top)}px`,
+              width:`${mix(source.width,target.width)}px`,height:`${mix(source.height,target.height)}px`,visibility:'visible'
+            });
+            viewer.yaw=mix(shared.heroPose.yaw,-.32);viewer.pitch=mix(shared.heroPose.pitch,-.22);viewer.zoom=mix(shared.heroPose.zoom,1.20);viewer.view='scroll';
+            viewer.openTarget=1-ease((t-.55)/.45);viewer.raiseTarget=.10*(1-t);viewer.turnTarget=0;
+            viewer.resize();viewer.setActive(!document.hidden);
+          }else{
+            shared.claim('achievement');
+            const target=device.getBoundingClientRect();
+            Object.assign(shared.surface.style,{left:`${target.left}px`,top:`${target.top}px`,width:`${target.width}px`,height:`${target.height}px`,visibility:rect.bottom>0?'visible':'hidden'});
+            viewer.resize();viewer.setScrollProgress(progress);
+            viewer.setActive(rect.bottom>0&&!document.hidden);
+          }
+        }
+        if(rawProgress<.85&&!activationPlayed)activationArmed=true;
+        if(!transitioning){
+          const flash=activationArmed&&scrollDirection>0 ? ease((rawProgress-.89)/.10) : 0;
+          flashLayer.style.opacity=flash.toFixed(3);
+          flashLayer.dataset.active=String(flash>.001);
+          if(activationArmed&&scrollDirection>0&&previousProgress<.99&&rawProgress>=.99)activateSkills();
+        }
+        previousProgress=rawProgress;
+        section.style.setProperty('--ad-flash','0');
+        section.style.setProperty('--ad-progress',progress.toFixed(4));
       };
-      const schedule = () => { if (!frame && visible && !media.matches && !destroyed) frame = requestAnimationFrame(update); };
-      const reset = () => {
-        cancelAnimationFrame(frame); frame = 0; release();
-        section.classList.toggle('ad-enhanced', !media.matches);
-        props.forEach(prop => section.style.removeProperty(prop));
-        device.removeAttribute('style'); select(0); schedule();
+      const schedule=()=>{if(!frame&&!media.matches&&!destroyed&&!failed)frame=requestAnimationFrame(update);};
+      const reset=()=>{
+        section.classList.toggle('ad-enhanced',!media.matches&&!failed);
+        current=-1;records.forEach(record=>record.inert=false);
+        if(media.matches||failed){cancelActivation();clearFlash();shared?.restore();section.style.setProperty('--ad-flash','0');section.style.setProperty('--ad-heading-reveal','1');select(0);}
+        else schedule();
       };
-      const on = (target,event,callback,options={}) => target.addEventListener(event,callback,{...options,signal:controller.signal});
-      on(window,'scroll',schedule,{passive:true});
-      on(window,'resize',() => {startGeometry=null; taken=false; schedule();},{passive:true});
-      on(media,'change',reset);
-      on(section,'focusin',event => {
-        if (media.matches) return;
-        const record = event.target.closest('[data-ad-record]');
-        if (!record) return;
-        const index = Number(record.dataset.adRecord);
-        if (index===current) return;
-        const top = scrollY + section.getBoundingClientRect().top;
-        const travel = Math.max(1,section.offsetHeight-sticky.offsetHeight);
-        select(index); window.scrollTo({top:top+travel*[.12,.36,.57,.79][index],behavior:'instant'}); schedule();
+      const on=(target,event,fn)=>target.addEventListener(event,fn,{passive:true,signal:controller.signal});
+      on(window,'scroll',()=>{
+        if(scrollLocked&&Math.abs(window.scrollY-lockedY)>.5){window.scrollTo({top:lockedY,behavior:'instant'});return;}
+        if(!scrollLocked&&window.scrollY<lastScroll-.5){cancelActivation();clearFlash();}
+        schedule();
       });
-      const observer = new IntersectionObserver(entries => {visible=entries[0].isIntersecting;if(visible)schedule();else release();},{rootMargin:'100% 0px'});
-      observer.observe(section);
-      const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
-      resize?.observe(section); reset();
-      const cleanup = () => {
-        destroyed=true; controller.abort(); observer.disconnect(); resize?.disconnect(); cancelAnimationFrame(frame); release();
-        section.classList.remove('ad-enhanced'); props.forEach(prop=>section.style.removeProperty(prop));
-        device.removeAttribute('style'); if(bezel)bezel.style.removeProperty('transform'); select(0); delete section._adCleanup;
-      };
-      section._adCleanup=cleanup;
-      return cleanup;
+      const blockScroll=event=>{if(scrollLocked&&!event.ctrlKey&&!event.metaKey)event.preventDefault();};
+      window.addEventListener('wheel',blockScroll,{passive:false,signal:controller.signal});
+      window.addEventListener('touchmove',blockScroll,{passive:false,signal:controller.signal});
+      window.addEventListener('keydown',event=>{
+        if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key)&&!event.target.closest?.('input,textarea,select,[contenteditable="true"]'))blockScroll(event);
+      },{signal:controller.signal});
+      on(window,'resize',()=>{if(scrollLocked&&skills){lockedY=skills.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:lockedY,behavior:'instant'});}schedule();});on(media,'change',reset);on(document,'visibilitychange',schedule);
+      const observer=new ResizeObserver(schedule);observer.observe(section);if(hero)observer.observe(hero.home);
+      reset();
+      // The hero is the sole renderer owner. No second WebGL context is created.
+      Promise.resolve(hero?.ready).then(ready=>{
+        if(destroyed)return;
+        if(!ready||ready.destroyed){failed=true;section.classList.add('ad-model-unavailable');reset();return;}
+        shared=ready;viewer=ready.viewer;section.classList.add('ad-model-ready');schedule();
+      });
+      const cleanup=()=>{if(destroyed)return;destroyed=true;controller.abort();observer.disconnect();cancelAnimationFrame(frame);cancelActivation();flashLayer.remove();shared?.restore();delete section._adCleanup;};
+      section._adCleanup=cleanup;return cleanup;
     });
-    return ()=>cleanups.forEach(cleanup=>cleanup());
+    return()=>cleanups.forEach(fn=>fn());
   };
 })();

@@ -1,1 +1,11 @@
-{"name":"aryan-kumar-portfolio","version":"1.0.0","private":true,"description":"Dual-theme desktop portfolio recreation","scripts":{"dev":"python3 -m http.server 4173 --directory dist","check":"node --check dist/data.js && node --check dist/app.js && node --check dist/minimal.js && node --check dist/pokemon.js"}}
+{
+  "name": "aryan-kumar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aryan Kumar portfolio with Minimal and Ben 10 / Omnitrix experiences",
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --directory dist",
+    "check": "node scripts/check.cjs",
+    "prerender": "node scripts/prerender.cjs"
+  }
+}

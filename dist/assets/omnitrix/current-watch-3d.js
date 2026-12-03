@@ -64,6 +64,35 @@ function gradientGeometry(geometry,stops,axis='diagonal'){
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(values,3));return geometry;
 }
 function polygonShape(points){const s=new THREE.Shape();points.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();return s;}
+// ExtrudeGeometry triangulates SVG caps with long diagonal edges. Subdivide in
+// the flat domain before bending: otherwise those edges cut across the hollow
+// wrist opening even when every original vertex is outside the cuff.
+function subdivideForBend(geometry,maxEdge=.10){
+  const source=geometry.index?geometry.toNonIndexed():geometry;
+  const attributes=Object.entries(source.attributes).filter(([name])=>name!=='normal');
+  const output=Object.fromEntries(attributes.map(([name])=>[name,[]]));
+  const read=i=>Object.fromEntries(attributes.map(([name,attribute])=>[name,Array.from({length:attribute.itemSize},(_,j)=>attribute.array[i*attribute.itemSize+j])]));
+  const midpoint=(a,b)=>Object.fromEntries(attributes.map(([name])=>[name,a[name].map((value,i)=>(value+b[name][i])*.5)]));
+  const distance=(a,b)=>a.position.reduce((sum,value,i)=>sum+(value-b.position[i])**2,0);
+  const emit=(a,b,c)=>{
+    const lengths=[distance(a,b),distance(b,c),distance(c,a)],longest=Math.max(...lengths);
+    if(longest>maxEdge*maxEdge){
+      const edge=lengths.indexOf(longest);
+      if(edge===0){const mid=midpoint(a,b);emit(a,mid,c);emit(mid,b,c);}
+      else if(edge===1){const mid=midpoint(b,c);emit(a,b,mid);emit(a,mid,c);}
+      else{const mid=midpoint(c,a);emit(a,b,mid);emit(mid,b,c);}
+    }else for(const vertex of [a,b,c])for(const [name] of attributes)output[name].push(...vertex[name]);
+  };
+  const result=new THREE.BufferGeometry();
+  for(const group of source.groups.length?source.groups:[{start:0,count:source.attributes.position.count,materialIndex:0}]){
+    const start=output.position.length/3;
+    for(let i=group.start;i<group.start+group.count;i+=3)emit(read(i),read(i+1),read(i+2));
+    result.addGroup(start,output.position.length/3-start,group.materialIndex);
+  }
+  for(const [name,attribute] of attributes)result.setAttribute(name,new THREE.Float32BufferAttribute(output[name],attribute.itemSize));
+  if(source!==geometry)source.dispose();
+  geometry.dispose();return result;
+}
 function clipToCircle(poly,radius=1.7775,segments=128){
   let result=poly;
   for(let i=0;i<segments;i++){
@@ -80,10 +109,11 @@ function clipToCircle(poly,radius=1.7775,segments=128){
 }
 
 export class CurrentOmnitrix3D {
-  constructor(canvas,{onState=()=>{}}={}){
+  constructor(canvas,{onState=()=>{},scrollDriven=false}={}){
+    this.scrollDriven=scrollDriven;this.active=true;
     this.canvas=canvas;this.onState=onState;this.state='standby';this.selection=0;this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.scene=new THREE.Scene();this.model=new THREE.Group();this.model.name='Classic Omnitrix curved cuff reconstruction';this.scene.add(this.model);
-    this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+    this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:scrollDriven,powerPreference:'high-performance'});
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,2));this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.NoToneMapping;
     this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     this.camera=new THREE.OrthographicCamera(-5,5,5,-5,.1,60);this.target=new THREE.Vector3(0,0,-.9);this.yaw=-.65;this.pitch=-.9;this.zoom=1;this.view='quarter';
@@ -100,7 +130,7 @@ export class CurrentOmnitrix3D {
       gradient:new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.72,metalness:.06}),
       green:new THREE.MeshStandardMaterial({color:0xa5eb39,emissive:0x7bc516,emissiveIntensity:.24,roughness:.40,metalness:.015})
     };
-    this.build();this.light();this.bind();this.resize();this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas.parentElement);
+    this.build();this.light();if(!scrollDriven)this.bind();this.resize();this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas.parentElement);
     this.lastTime=performance.now();this.frame=requestAnimationFrame(t=>this.tick(t));this.notify();
   }
   mesh(geometry,material,name,parent=this.model){const mesh=new THREE.Mesh(geometry,material);mesh.name=name;mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
@@ -226,11 +256,13 @@ export class CurrentOmnitrix3D {
       const part=this.slab(path,z,depth,material,name,options);
       const border=this.model.getObjectByName(`${name} dark edge`);
       for(const item of [part,border].filter(Boolean)){
+        item.geometry=subdivideForBend(item.geometry);
         const vertices=item.geometry.attributes.position;
         for(let i=0;i<vertices.count;i++){
           const x=vertices.getX(i)*.84,y=vertices.getY(i)*.84-.147;
           const bend=.92*Math.pow(Math.abs(y)/2.30,4)+.075*Math.pow(Math.abs(x)/2.60,4);
-          vertices.setXYZ(i,x,y,vertices.getZ(i)-bend);
+          const roof=-1.75+2.17*Math.sqrt(Math.max(0,1-Math.pow(y/2.55,2)));
+          vertices.setXYZ(i,x,y,Math.max(vertices.getZ(i)-bend,roof+.015-item.position.z));
         }
         vertices.needsUpdate=true;item.geometry.computeVertexNormals();
       }
@@ -239,10 +271,10 @@ export class CurrentOmnitrix3D {
     // Separate the crown's matte front, gray bevel and dark side wall. The cuff
     // keeps its existing finish; these subtle tonal steps define the square layer.
     m.crownEdge=new THREE.MeshStandardMaterial({color:0x1b2420,roughness:.86,metalness:.025});
-    m.crownFinish=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.80,metalness:.035});
-    squareCrown(FRONT_PATHS.case,.10,.30,[m.crownFinish,m.crownEdge],'Squared armored crown',{bevel:.045,outline:.035,gradient:[[0,'#6e7771'],[.24,'#48534b'],[.65,'#303c34'],[1,'#202c24']]});
-    squareCrown(FRONT_PATHS.face,.407,.025,[m.crownFinish,m.crownEdge],'Square crown charcoal face',{bevel:.017,outline:.012,gradient:[[0,'#58635b'],[.25,'#414d44'],[.68,'#303d33'],[1,'#263229']]});
-    FRONT_PATHS.corners.forEach((path,i)=>squareCrown(path,.443,.035,[m.crownFinish,m.crownEdge],`Crown bevel shoulder ${i+1}`,{bevel:.014,outline:.018,gradient:[[0,'#879088'],[.38,'#657166'],[.74,'#48574a'],[1,'#344437']]}));
+    m.crownFinish=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.80,metalness:.035,transparent:false,opacity:1});
+    squareCrown(FRONT_PATHS.case,.10,.48,[m.crownFinish,m.crownEdge],'Squared armored crown',{bevel:.045,outline:.035,gradient:[[0,'#6e7771'],[.24,'#48534b'],[.65,'#303c34'],[1,'#202c24']]});
+    squareCrown(FRONT_PATHS.face,.587,.035,[m.crownFinish,m.crownEdge],'Square crown charcoal face',{bevel:.017,outline:.012,gradient:[[0,'#69736c'],[.25,'#505d53'],[.68,'#3b4a3f'],[1,'#303e34']]});
+    FRONT_PATHS.corners.forEach((path,i)=>squareCrown(path,.633,.035,[m.crownFinish,m.crownEdge],`Crown bevel shoulder ${i+1}`,{bevel:.014,outline:.018,gradient:[[0,'#879088'],[.38,'#657166'],[.74,'#48574a'],[1,'#344437']]}));
     // Each ivory lobe is a closed, rounded solid with a broad gently domed top.
     // Its S-shaped centerline and tapered ends follow the outward bend in 2D.
     const ivoryLobe=(sign,side,outline=false)=>{
@@ -305,7 +337,7 @@ export class CurrentOmnitrix3D {
     const cap=this.mesh(new THREE.SphereGeometry(.245,40,24),m.green,'Activation green button',activation);
     cap.scale.z=.45;cap.position.z=.25;cap.userData.action='raise';
     this.dial=new THREE.Group();this.dial.name='Raising dial assembly';this.model.add(this.dial);this.dial.position.set(0,0,.75);this.dial.scale.setScalar(.84);this.raiseAmount=0;this.openAmount=0;this.turn=0;this.turnTarget=0;
-    this.cylinder(1.52,1.18,-1.16,m.darkGray,'Working telescopic piston',this.dial);
+    this.piston=this.cylinder(1.52,1,0,m.darkGray,'Working telescopic piston',this.dial);
     for(const z of [-.61,-.39,-.18])this.ring(1.535,1.46,.045,z,z===-.18?m.silver:m.black,'Piston compression ring',this.dial,.008);
     for(let i=0;i<16;i++){const a=i/16*TAU,p=this.mesh(new THREE.BoxGeometry(.036,.036,.42),m.black,`Piston channel ${i+1}`,this.dial);p.position.set(1.525*Math.cos(a),1.525*Math.sin(a),-.39);}
     this.rotor=new THREE.Group();this.rotor.name='Rotating bezel';this.dial.add(this.rotor);
@@ -335,16 +367,24 @@ export class CurrentOmnitrix3D {
     this.faceMaterial=new THREE.MeshStandardMaterial({color:0xffffff,map:this.faceTexture,emissive:0xffffff,emissiveMap:this.faceTexture,emissiveIntensity:.27,roughness:.7,metalness:0});
     this.face=this.cylinder(1.7775,.036,.44,this.faceMaterial,'Luminous green glass face',this.display);this.face.userData.action='face';
     this.blades=[];
-    const definitions=[
-      {name:'Left outer split blade',closed:[[14,17],[31,17],[54,60],[31,103],[14,103]],open:[[14,17],[48,17],[14,60],[48,103],[14,103]],material:m.darkGray,z:.482,outline:true},
-      {name:'Left blade inset',closed:[[14,22],[27,22],[48,60],[27,98],[14,98]],open:[[14,22],[40,22],[9,60],[40,98],[14,98]],material:m.gradient,z:.513},
-      {name:'Right outer split blade',closed:[[106,17],[89,17],[66,60],[89,103],[106,103]],open:[[106,17],[72,17],[106,60],[72,103],[106,103]],material:m.darkGray,z:.482,outline:true},
-      {name:'Right blade inset',closed:[[106,22],[93,22],[72,60],[93,98],[106,98]],open:[[106,22],[80,22],[111,60],[80,98],[106,98]],material:m.gradient,z:.513}
-    ];
-    definitions.forEach(def=>{const mesh=this.mesh(new THREE.BufferGeometry(),def.material,def.name,this.display);mesh.position.z=def.z;this.blades.push({...def,mesh});});this.updateBlades(0);
+    // Fixed, symmetric strips cover the whole lens without polygon clipping
+    // remnants at the top and bottom of the opening.
+    for(const direction of [-1,1]){
+      for(const inset of [false,true]){
+        const geometry=new THREE.BufferGeometry(),rows=96,vertices=[],indices=[];
+        for(let row=0;row<=rows;row++)vertices.push(0,0,0,0,0,0);
+        for(let row=0;row<rows;row++){const i=row*2;indices.push(i,i+1,i+2,i+1,i+3,i+2);}
+        geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.setIndex(indices);
+        const material=(inset?m.gradient:m.black).clone();material.side=THREE.DoubleSide;
+        const mesh=this.mesh(geometry,material,(direction<0?'Left':'Right')+' aperture '+(inset?'inset':'border'),this.display);
+        mesh.position.z=inset?.516:.483;
+        this.blades.push({mesh,direction,inset,rows});
+      }
+    }
+    this.updateBlades(0);
     this.alienCanvas=document.createElement('canvas');this.alienCanvas.width=this.alienCanvas.height=512;this.alienTexture=new THREE.CanvasTexture(this.alienCanvas);this.alienTexture.colorSpace=THREE.SRGBColorSpace;
     this.alienMaterial=new THREE.MeshBasicMaterial({map:this.alienTexture,transparent:true,depthWrite:false,opacity:0});
-    this.alien=this.mesh(new THREE.PlaneGeometry(2.08,2.60),this.alienMaterial,'Selected alien silhouette',this.display);this.alien.position.z=.558;this.alien.castShadow=false;
+    this.alien=this.mesh(new THREE.PlaneGeometry(3.46,3.46),this.alienMaterial,'Selected alien silhouette',this.display);this.alien.position.z=.479;this.alien.castShadow=false;
     this.loadAliens();
     this.raycaster=new THREE.Raycaster();this.pointer=new THREE.Vector2();
   }
@@ -354,23 +394,51 @@ export class CurrentOmnitrix3D {
     c.globalAlpha=.12;c.fillStyle='#f3ff91';for(const [x,w] of [[80,24],[240,64],[460,16]]){c.beginPath();c.moveTo(x,0);c.lineTo(x+w,0);c.lineTo(x+w-350,512);c.lineTo(x-350,512);c.closePath();c.fill();}c.globalAlpha=1;
     const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;return texture;
   }
-  updateBlades(t){
-    t=THREE.MathUtils.clamp(Number.isFinite(t)?t:0,0,1);
-    this.blades.forEach(blade=>{
-      const points=blade.closed.map(([x,y],i)=>{const [a,b]=blade.open[i];return[((x+(a-x)*t)-60)*.045,(60-(y+(b-y)*t))*.045];});
-      const clipped=clipToCircle(points);if(clipped.length<3)return;const shape=polygonShape(clipped);blade.mesh.geometry.dispose();blade.mesh.geometry=new THREE.ExtrudeGeometry(shape,{depth:.022,bevelEnabled:false,curveSegments:16});if(!blade.outline)gradientGeometry(blade.mesh.geometry,[[0,'#7b8580'],[.25,'#59645e'],[.65,'#353f39'],[1,'#202b24']]);
-      if(blade.edge){this.display.remove(blade.edge);blade.edge.geometry.dispose();}
-      if(blade.outline)blade.edge=this.outline(shape,blade.z+.027,.026,this.display,`${blade.name} outline`);
-    });
+  updateBlades(amount){
+    const radius=1.7775;
+    for(const {mesh,direction,inset,rows} of this.blades){
+      mesh.visible=true;
+      const positions=mesh.geometry.attributes.position;
+      for(let row=0;row<=rows;row++){
+        const y=(-radius+2*radius*row/rows)*(inset?.986:1);
+        const boundary=Math.sqrt(Math.max(0,radius*radius-y*y));
+        const closed=Math.min(boundary,.27+(23/43)*Math.abs(y));
+        const diamond=1.12*Math.max(0,1-Math.abs(y)/radius);
+        // Broad, gently rounded diamond in the hero; sharp diamond for aliens.
+        const opened=this.profileMode ? Math.min(boundary,1.95-.68*Math.abs(y)):diamond;
+        const inner=closed+(opened-closed)*amount;
+        const outer=Math.max(0,boundary-(inset?.045:0));
+        const edge=Math.min(outer,inner+(inset?.075:0));
+        positions.setXYZ(row*2,direction*outer,y,0);
+        positions.setXYZ(row*2+1,direction*edge,y,0);
+      }
+      positions.needsUpdate=true;mesh.geometry.computeVertexNormals();mesh.geometry.computeBoundingSphere();
+      if(inset)gradientGeometry(mesh.geometry,[[0,'#7b8580'],[.25,'#59645e'],[.65,'#353f39'],[1,'#202b24']]);
+    }
+  }
+  setOpening(amount){
+    if(this.openAmount===amount&&this.bladeProfileMode===!!this.profileMode)return;
+    this.bladeProfileMode=!!this.profileMode;
+    this.openAmount=amount;
+    this.updateBlades(amount);
+  }
+  animateOpening(target,onComplete){
+    this.openTarget=target;
+    this.shutterMotion={from:this.openAmount,target,elapsed:0,onComplete};
+  }
+  scrubOpening(amount){
+    this.shutterMotion=null;
+    this.openTarget=amount;
+    this.setOpening(amount);
   }
   loadAliens(){
     this.aliens=[{name:'Swampfire',file:'swampfire'},{name:'Chromastone',file:'chromastone'},{name:'Water Hazard',file:'waterhazard'},{name:'Brainstorm',file:'brainstorm'}];
-    this.aliens.forEach((alien,i)=>{const image=new Image();image.onload=()=>{alien.image=image;if(this.selection===i)this.drawAlien();};image.src=new URL(`../aliens/tokens/${alien.file}.png`,import.meta.url).href;});
+    this.aliens.forEach((alien,i)=>{const image=new Image();image.onload=()=>{alien.image=image;if(this.selection===i&&!this.profileMode)this.drawAlien();};image.src=new URL(`../aliens/tokens/${alien.file}.png`,import.meta.url).href;});
   }
   drawAlien(){
     const c=this.alienCanvas.getContext('2d'),image=this.aliens[this.selection].image;c.clearRect(0,0,512,512);if(!image)return;
-    const ratio=Math.min(420/image.width,470/image.height),w=image.width*ratio,h=image.height*ratio;
-    c.drawImage(image,(512-w)/2,(512-h)/2,w,h);c.globalCompositeOperation='source-in';c.fillStyle='#17270d';c.fillRect(0,0,512,512);c.globalCompositeOperation='source-over';this.alienTexture.needsUpdate=true;
+    const ratio=Math.min(290/image.width,390/image.height),w=image.width*ratio,h=image.height*ratio;
+    c.drawImage(image,(512-w)/2,(512-h)/2,w,h);c.globalCompositeOperation='source-in';c.fillStyle='#030503';c.fillRect(0,0,512,512);c.globalCompositeOperation='source-over';this.alienTexture.needsUpdate=true;
   }
   light(){
     this.scene.add(new THREE.HemisphereLight(0xf4f5f3,0x343936,1.15));
@@ -380,7 +448,12 @@ export class CurrentOmnitrix3D {
     this.glow=new THREE.PointLight(0xb9ff3a,0,9,2);this.glow.position.set(0,.175,2.4);this.scene.add(this.glow);
   }
   resize(){
-    const r=this.canvas.parentElement.getBoundingClientRect();this.width=r.width;this.height=r.height;this.renderer.setSize(r.width,r.height,false);this.updateCamera();
+    const r=this.canvas.parentElement.getBoundingClientRect();this.width=r.width;this.height=r.height;
+    const w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));
+    if(!this.resizeLocked&&(this.bufferWidth!==w||this.bufferHeight!==h)){
+      this.renderer.setSize(w,h,false);this.bufferWidth=w;this.bufferHeight=h;
+    }
+    this.updateCamera();
   }
   updateCamera(){
     const aspect=this.width/this.height;
@@ -388,7 +461,9 @@ export class CurrentOmnitrix3D {
     const extent=Math.max(5.25,horizontalFrame/aspect)/this.zoom;
     // Reserve space above and below for the page caption and camera controls.
     this.camera.left=-extent*aspect;this.camera.right=extent*aspect;this.camera.top=extent+.17;this.camera.bottom=-extent+.17;
-    const cp=Math.cos(this.pitch),distance=20;this.camera.position.set(distance*cp*Math.sin(this.yaw),distance*Math.sin(this.pitch),this.target.z+distance*cp*Math.cos(this.yaw));this.camera.lookAt(this.target);if(this.view==='quarter'||this.view==='custom')this.camera.rotateZ(-.4);this.camera.updateProjectionMatrix();
+    const cursorEnabled=this.view==='hero'&&!this.reduced;
+    const yaw=this.yaw+(cursorEnabled?(this.cursorYaw||0):0),pitch=this.pitch+(cursorEnabled?(this.cursorPitch||0):0);
+    const cp=Math.cos(pitch),distance=20;this.camera.position.set(distance*cp*Math.sin(yaw),distance*Math.sin(pitch),this.target.z+distance*cp*Math.cos(yaw));this.camera.lookAt(this.target);if(this.view==='quarter'||this.view==='custom')this.camera.rotateZ(-.4);this.camera.updateProjectionMatrix();
   }
   viewTo(view){
     const views={front:[0,0],quarter:[-.65,-.9],side:[Math.PI/2,.06],back:[Math.PI,.12]};if(!views[view])return;
@@ -423,18 +498,56 @@ export class CurrentOmnitrix3D {
       if(e.key.startsWith('Arrow')){this.view='custom';this.notify();}if(e.key==='Enter'||e.key===' '){if(this.state==='standby')this.raise();else this.press();}if(e.key.toLowerCase()==='r')this.rotate();if(e.key.toLowerCase()==='f')this.viewTo('front');if(e.key==='+')this.zoom=Math.min(1.8,this.zoom+.1);if(e.key==='-')this.zoom=Math.max(.6,this.zoom-.1);
     });
   }
+  setActive(active){
+    if(this.active===active)return;
+    this.active=active;cancelAnimationFrame(this.frame);
+    if(active){this.lastTime=performance.now();this.frame=requestAnimationFrame(t=>this.tick(t));}
+  }
+  setScrollProgress(progress){
+    const clamp=t=>THREE.MathUtils.clamp(t,0,1),ease=t=>{t=clamp(t);return t*t*(3-2*t);};
+    const selection=Math.min(3,Math.floor(clamp((progress-.10)/.76)*4));
+    if(this.selection!==selection){this.selection=selection;this.drawAlien();}
+    this.state='selecting';
+    const press=ease((progress-.86)/.07);
+    this.raiseTarget=.72*ease(progress/.10)*(1-press);
+    this.scrubOpening(ease(progress/.08)*(1-press));
+    this.canvas.dataset.aperture='diamond';
+    this.turnTarget=selection*Math.PI/2;
+    this.yaw=-.32+Math.sin(progress*Math.PI)*.16;
+    this.pitch=-.22-.11*Math.sin(progress*Math.PI);
+    this.view='scroll';this.zoom=1.20+ease(progress/.12)*.12;
+    this.canvas.dataset.selection=String(selection);
+  }
   tick(time){
+    if(!this.active)return;
     const dt=THREE.MathUtils.clamp((time-this.lastTime)/1000,0,.05);this.lastTime=time;
     this.raiseAmount=this.reduced?(this.raiseTarget||0):THREE.MathUtils.damp(this.raiseAmount,this.raiseTarget||0,this.state==='activating'?14:7,dt);
-    const oldOpen=this.openAmount;this.openAmount=this.reduced?(this.openTarget||0):THREE.MathUtils.damp(this.openAmount,this.openTarget||0,9,dt);
-    if(Math.abs(this.openAmount-(this.openTarget||0))<.001)this.openAmount=this.openTarget||0;
-    if(Math.abs(oldOpen-this.openAmount)>.00005)this.updateBlades(this.openAmount);
-    this.dial.position.z=.75+this.raiseAmount;this.turn=this.reduced?this.turnTarget:THREE.MathUtils.damp(this.turn,this.turnTarget,9,dt);this.rotor.rotation.z=-this.turn;
+    const motion=this.shutterMotion;
+    if(motion){
+      motion.elapsed+=dt;
+      const t=Math.min(1,motion.elapsed/.30);
+      this.setOpening(t===1?motion.target:motion.from+(motion.target-motion.from)*t*t*(3-2*t));
+      if(t===1){this.shutterMotion=null;motion.onComplete?.();}
+    }else if(this.openAmount!==(this.openTarget||0)){
+      const target=this.openTarget||0,next=THREE.MathUtils.damp(this.openAmount,target,9,dt);
+      this.setOpening(this.reduced||Math.abs(next-target)<.001?target:next);
+    }
+    this.dial.position.z=.75+this.raiseAmount;
+    // Telescope above the wrist cavity, rather than pushing a long cylinder
+    // through it when the dial is closed. The lower end stays in its socket.
+    const pistonBottom=(.18-this.dial.position.z)/.84;
+    const pistonLength=.02-pistonBottom;
+    this.piston.scale.z=pistonLength;this.piston.position.z=pistonBottom+pistonLength*.5;
+    this.turn=this.reduced?this.turnTarget:THREE.MathUtils.damp(this.turn,this.turnTarget,9,dt);if(Math.abs(this.turnTarget-this.turn)<.001)this.turn=this.turnTarget;this.rotor.rotation.z=-this.turn;
     this.alienMaterial.opacity=THREE.MathUtils.clamp((this.openAmount-.55)/.45,0,1);this.alien.visible=this.alienMaterial.opacity>.001;
     if(this.state==='activating'){
       const elapsed=time-this.activationTime;this.glow.intensity=this.reduced?0:Math.max(0,6*(1-Math.abs(elapsed-180)/350));this.faceMaterial.emissiveIntensity=.27+this.glow.intensity*.04;
       if(elapsed>650){this.state='standby';this.glow.intensity=0;this.faceMaterial.emissiveIntensity=.27;this.notify();}
     }
+    const cursorEnabled=this.view==='hero'&&!this.reduced;
+    this.cursorYaw=THREE.MathUtils.damp(this.cursorYaw||0,cursorEnabled?(this.cursorYawTarget||0):0,8,dt);
+    this.cursorPitch=THREE.MathUtils.damp(this.cursorPitch||0,cursorEnabled?(this.cursorPitchTarget||0):0,8,dt);
+    if(!cursorEnabled){this.cursorYawTarget=0;this.cursorPitchTarget=0;}
     this.updateCamera();this.renderer.render(this.scene,this.camera);this.frame=requestAnimationFrame(t=>this.tick(t));
   }
   exportData(){

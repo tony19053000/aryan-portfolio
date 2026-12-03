@@ -18,7 +18,7 @@
 .omnitrix-face{fill:#10170c;stroke:#080d05;stroke-width:2}
 .omnitrix-hourglass{fill:#9aef3d}
 .omnitrix-sides{fill:none;stroke:#606d55;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.home-container .ben10-title{font-size:58px;font-weight:800;letter-spacing:-.045em;white-space:nowrap;color:#f1f6ed;text-transform:lowercase}
+.home-container .ben10-title{font-size:58px;font-weight:800;letter-spacing:-.045em;white-space:nowrap;color:#f1f6ed;text-transform:none}
 .home-container .ben10-title span{color:#9aef3d}
 .home-container .omnitrix-option .enter-label{color:#b4d798;opacity:.85;transform:none;font-size:11px;letter-spacing:.2em;margin-top:16px;position:relative}
 .home-container .omnitrix-option:hover,.home-container .omnitrix-option:focus-visible{border-color:#a4f644;background:linear-gradient(125deg,#1d2b18,#1a2f0e);box-shadow:0 0 36px #8be82120,inset 0 0 35px #83f50009;outline-color:#9aef3d}
@@ -29,3 +29,72 @@
 .home-container .options-grid:has(.omnitrix-option:hover) .option-btn:not(:hover) .option-title{opacity:.5}
 @media(max-width:768px){.home-container .omnitrix-brand{gap:20px}.home-container .omnitrix-emblem{width:64px;height:64px}.home-container .ben10-title{font-size:54px}}
 @media(max-width:400px){.home-container .omnitrix-brand{gap:14px}.home-container .omnitrix-emblem{width:52px;height:52px}.home-container .ben10-title{font-size:46px}.home-container .omnitrix-option .enter-label{font-size:10px}}
+
+.home-container .home-classic-watch {width:104px;height:104px;filter:drop-shadow(0 7px 5px #0006);transition:transform .38s,filter .38s}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .home-classic-watch {transform:translateY(-3px) scale(1.045);filter:drop-shadow(0 7px 5px #0006) drop-shadow(0 0 8px #9aef3d45)}
+.home-classic-watch .hw-bezel {transform-origin:60px 60px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .hw-bezel {transform:rotate(45deg)}
+.home-classic-watch .hw-blade {transition:d .4s cubic-bezier(.2,.7,.2,1)}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .hw-left {d:path("M14 17H60L33 60 60 103H14Z")}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .hw-left-inset {d:path("M14 22H52L28 60 52 98H14Z")}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .hw-right {d:path("M106 17H60L87 60 60 103H106Z")}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .hw-right-inset {d:path("M106 22H68L92 60 68 98H106Z")}
+.home-container .omnitrix-option.is-activating .home-classic-watch {transform:scale(.97);filter:drop-shadow(0 0 13px #9aef3d88)}
+@media(max-width:400px){.home-container .home-classic-watch{width:86px;height:86px}}
+@media(prefers-reduced-motion:reduce){.home-classic-watch,.home-classic-watch *{transition:none!important}.home-container .omnitrix-option:is(:hover,:focus-visible) .home-classic-watch{transform:none}}
+
+.home-container .home-classic-watch {width:82px;height:82px}
+@media(max-width:400px){.home-container .home-classic-watch{width:68px;height:68px}}
+
+.home-container .home-tool-dial {width:82px;height:82px;filter:drop-shadow(0 4px 4px #0005)}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .home-tool-dial {transform:scale(1.045);filter:drop-shadow(0 0 7px #a8ff0040)}
+.home-container .home-tool-dial * {animation:none!important}
+@media(max-width:400px){.home-container .home-tool-dial{width:68px;height:68px}}
+
+/* The selector opens once on hover, holds, and closes when the pointer leaves. */
+.home-tool-dial .bt-token-ring {transform-origin:60px 60px;transition:transform .52s cubic-bezier(.22,.75,.2,1)}
+.home-tool-dial .bt-token-blade {transition:d .42s cubic-bezier(.22,.75,.2,1)}
+.home-tool-dial .home-entry-alien {opacity:0;transition:opacity .18s ease}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .bt-token-ring {transform:rotate(90deg)}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .bt-token-blade-left {d:path("M14 17H60L33 60 60 103H14Z")}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .bt-token-blade-left-inset {d:path("M14 22H52L28 60 52 98H14Z")}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .bt-token-blade-right {d:path("M106 17H60L87 60 60 103H106Z")}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .bt-token-blade-right-inset {d:path("M106 22H68L92 60 68 98H106Z")}
+.home-container .omnitrix-option:is(:hover,:focus-visible,.is-activating) .home-entry-alien {opacity:1;transition-delay:.25s}
+@media(prefers-reduced-motion:reduce){.home-tool-dial *{transition:none!important}}
+
+/* Same compact, centered loading composition as the original Pokémon entry. */
+.entry-loading-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#091e10;color:#eef7dc;opacity:1;transition:opacity .18s ease;}
+.entry-loading-center{text-align:center;padding:24px;}
+.entry-loader-dial{display:block;width:80px;height:80px;margin:0 auto 32px;overflow:visible;filter:drop-shadow(0 0 12px #a8ff0028);animation:entry-dial-charge 1.25s ease-in-out infinite;}
+.entry-loader-dial .bt-token-ring{transform-origin:60px 60px;animation:entry-dial-turn 1.25s cubic-bezier(.36,.07,.19,.97) infinite;}
+.entry-loading-center p{margin:0;font-family:'Press Start 2P',monospace;font-size:clamp(10px,1.1vw,13px);line-height:1.8;letter-spacing:.04em;}
+.entry-loading-screen.is-ready{opacity:0;pointer-events:none;}
+@keyframes entry-dial-turn{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(-10deg)}20%,40%{transform:rotate(10deg)}}
+@keyframes entry-dial-charge{0%,100%{filter:drop-shadow(0 0 8px #a8ff0020)}40%{filter:drop-shadow(0 0 18px #a8ff0060)}}
+@media(prefers-reduced-motion:reduce){.entry-loader-dial,.entry-loader-dial .bt-token-ring{animation:none}.entry-loading-screen{transition:none}}
+
+.entry-loading-dots{display:inline-flex;width:3ch;margin-left:.25ch;text-align:left}
+.entry-loading-dots span{animation:entry-loading-dot 1.2s steps(1,end) infinite;opacity:.15}
+.entry-loading-dots span:nth-child(2){animation-delay:.2s}
+.entry-loading-dots span:nth-child(3){animation-delay:.4s}
+@keyframes entry-loading-dot{0%,70%,100%{opacity:.15}20%,60%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.entry-loading-dots span{animation:none;opacity:1}}
+
+.entry-loading-bar{height:3px;width:144px;margin:22px auto 0;overflow:hidden;background:#b0ff4820;border-radius:2px}
+.entry-loading-bar::after{content:'';display:block;width:100%;height:100%;background:#b9ff56;transform-origin:left;animation:entry-load-fill 2s linear both}
+@keyframes entry-load-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+body[data-theme="pokemon"]>.bt-theme-sound{position:fixed;right:20px;bottom:18px;z-index:10001;display:flex;align-items:center;gap:7px;padding:9px 11px;color:#b9c9ae;background:#0b2014e8;border:1px solid #96b77735;border-radius:6px;font:9px/1.2 monospace;letter-spacing:.08em;cursor:pointer}
+body[data-theme="pokemon"]>.bt-theme-sound svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+body[data-theme="pokemon"]>.bt-theme-sound[data-playing="false"] .sound-waves{opacity:.25}
+body[data-theme="pokemon"]>.bt-theme-sound:focus-visible{outline:2px solid #bdff73;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.entry-loading-bar::after{animation:none;transform:scaleX(1)}}
+
+body[data-theme="pokemon"]>.bt-theme-sound{width:40px;height:40px;display:grid;place-items:center;padding:0;border-radius:50%;background:#0b2014cc;color:#c3d8b3}
+body[data-theme="pokemon"]>.bt-theme-sound>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body[data-theme="pokemon"]>.bt-theme-sound svg{width:18px;height:18px}
+body[data-theme="pokemon"]>.bt-theme-sound .sound-muted-slash{display:none}
+body[data-theme="pokemon"]>.bt-theme-sound[data-playing="false"] .sound-muted-slash{display:block}
+body[data-theme="pokemon"]>.bt-theme-sound:hover{color:#baff70;border-color:#baff7080}
+
+body[data-theme="pokemon"]>.bt-theme-sound[hidden]{display:none!important}

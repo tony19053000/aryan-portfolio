@@ -1,0 +1,198 @@
+.pokemon-theme .bt-tools-learning {
+  box-sizing: border-box;
+  width: min(1500px, calc(100vw - clamp(48px, 7vw, 130px)));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 100svh;
+  margin: 0;
+  padding-block: clamp(32px, 7vh, 80px);
+  align-content: center;
+  align-items: start;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(30px, 4vw, 80px);
+}
+.pokemon-theme .bt-tools-learning h2 {
+  font: 400 clamp(32px, 3.2vw, 50px)/1.1 HeroComic, Impact, sans-serif;
+  letter-spacing: .025em;
+  margin: 0 0 clamp(26px, 4.5vh, 50px);
+}
+.bt-tools-learning .bt-tool-bank, .bt-tools-learning .bt-learning {min-width: 0}
+.pokemon-theme .bt-tools-learning .bt-tech-kit {
+  max-width: none;
+  gap: clamp(24px, 5vh, 62px) clamp(10px, 1.2vw, 24px);
+}
+.pokemon-theme .bt-tools-learning .bt-kit-item {padding: 0; gap: 13px; min-width: 0}
+.pokemon-theme .bt-tools-learning .bt-token-control {
+  width: min(100%, clamp(112px, 11.3vw, 185px));
+  height: auto;
+  aspect-ratio: 1;
+}
+.pokemon-theme .bt-tools-learning .bt-kit-item .pk-pixel {font-size: clamp(10px, .83vw, 13px)}
+.bt-tools-learning .bt-archive-display {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 27px);
+}
+.bt-tools-learning .bt-archive-watch {display: block; width: 100%; height: auto; overflow: visible}
+.bt-tools-learning .projection {transform: scale(1.12); filter: drop-shadow(0 15px 7px #0005)}
+.bt-tools-learning .projection-depth {transform: translateY(7px); opacity: .48}
+.bt-tools-learning .projection-rays > g {opacity: .14}
+.bt-tools-learning .bt-archive-rotor {transition: transform .33s cubic-bezier(.22,.78,.19,1)}
+.bt-tools-learning .panel {fill: #adff24; fill-opacity: .09; stroke: #e4ff95; stroke-opacity: .72; stroke-width: 1.4}
+.bt-tools-learning .sector:nth-child(even) .panel {fill: #6fde0c; fill-opacity: .17}
+.bt-tools-learning .sector.selected .panel {fill: #82e52d; fill-opacity: .58; stroke: #f1ffb0; stroke-width: 2.5}
+.bt-tools-learning .portrait {fill: #92eb2e; stroke: #498c14; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.4}
+.bt-tools-learning .selected .portrait {stroke: #ffffd6; fill: #8bd934; filter: url(#bt-archive-head-glow)}
+.bt-tools-learning .bt-archive-label {
+  font: 700 11px/1.4 HeroTech, Arial, sans-serif;
+  letter-spacing: .15em;
+  color: #beed72;
+}
+.bt-tools-learning .bt-archive-label {
+  margin: 0 0 9px;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #a9cc8445;
+}
+.bt-tools-learning .bt-archive-roll {
+  margin: 0; padding: 0; list-style: none;
+  font: 600 clamp(20px, 1.65vw, 24px)/1.24 HeroTech, Arial, sans-serif;
+  color: #f1fae7;
+}
+.bt-tools-learning .bt-archive-roll li {margin: 0; padding: 10px 0; display: grid}
+.bt-tools-learning.bt-archive-cycling .bt-archive-roll {
+  --pitch: clamp(92px, 7.8vw, 124px);
+  position: relative; height: calc(3 * var(--pitch)); overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+.bt-archive-cycling .bt-archive-roll li {
+  position: absolute; width: 100%; height: var(--pitch); top: var(--pitch);
+  box-sizing: border-box; align-content: center; transform-origin: left center;
+  transition: transform .33s cubic-bezier(.22,.78,.19,1), opacity .33s;
+}
+.bt-archive-cycling .bt-archive-roll [data-slot="current"] {transform: translateY(0) scale(1); opacity: 1}
+.bt-archive-cycling .bt-archive-roll [data-slot="above"] {transform: translateY(-100%) scale(.85); opacity: .30}
+.bt-archive-cycling .bt-archive-roll [data-slot="below"] {transform: translateY(100%) scale(.85); opacity: .30}
+.bt-archive-cycling .bt-archive-roll [data-slot="hidden"] {transform: translateY(-200%) scale(.82); opacity: 0; transition: none}
+@media (max-width: 800px) {
+  .bt-tools-learning .bt-archive-roll {font-size: clamp(16px, 2.6vw, 20px)}
+  .pokemon-theme .bt-tools-learning {width: 100%; grid-template-columns: 1fr; min-height: auto; padding-block: 58px; gap: 52px}
+  .pokemon-theme .bt-tools-learning .bt-token-control {width: min(100%, 138px)}
+  .pokemon-theme .bt-tools-learning .bt-tech-kit {max-width: 580px}
+  .bt-tools-learning .bt-archive-display {max-width: 580px; gap: clamp(14px, 4vw, 32px)}
+  .bt-tools-learning.bt-archive-cycling .bt-archive-roll {--pitch: 86px}
+}
+@media (max-width: 400px) {
+  .bt-tools-learning .bt-archive-display {grid-template-columns: minmax(0, .8fr) minmax(0, 1fr)}
+  .bt-tools-learning.bt-archive-cycling .bt-archive-roll {--pitch: 94px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-tools-learning .bt-archive-rotor, .bt-tools-learning .bt-archive-roll li {transition: none}
+}
+
+/* One title, a compact tool bank, and a larger watch as the focal point. */
+.pokemon-theme .bt-tools-learning {
+  width:min(1660px,calc(100vw - clamp(48px,8vw,150px)));
+  grid-template-columns:minmax(0,.64fr) minmax(0,1.36fr);
+  column-gap:clamp(68px,6.45vw,124px); row-gap:clamp(18px,3vh,32px);
+  padding-block:clamp(18px,3vh,36px); align-items:center;
+}
+.bt-tools-learning-heading {grid-column:1/-1;text-align:center}
+.pokemon-theme .bt-tools-learning-heading h2 {margin:0;font-size:clamp(36px,3.5vw,62px)}
+.bt-tools-learning .bt-bank-heading {
+  font:600 16px/1.4 HeroTech,Arial,sans-serif; text-transform:uppercase;
+  color:#c5d6b8;letter-spacing:.13em;margin:0 0 28px;
+}
+.pokemon-theme .bt-tools-learning .bt-tech-kit {gap:clamp(28px,5vh,54px) 22px}
+.pokemon-theme .bt-tools-learning .bt-token-control {width:min(100%,clamp(92px,7.2vw,132px))}
+.bt-tools-learning .bt-archive-display {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,3vw,58px)}
+.bt-tools-learning .bt-archive-watch {height:min(68.5svh,685px);min-height:0}
+.bt-tools-learning .bt-archive-roll {font-size:clamp(22px,1.6vw,30px);line-height:1.28}
+.bt-tools-learning.bt-archive-cycling .bt-archive-roll {--pitch:clamp(110px,8vw,150px)}
+.bt-tools-learning .bt-archive-label {font-size:13px}
+@media(max-width:1100px) and (min-width:801px) {
+ .pokemon-theme .bt-tools-learning {column-gap:48px;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+ .pokemon-theme .bt-tools-learning .bt-tech-kit {gap:32px 12px}
+ .bt-tools-learning .bt-archive-display {gap:22px}
+ .bt-tools-learning .bt-archive-roll {font-size:21px}
+}
+@media(max-width:800px) {
+ .pokemon-theme .bt-tools-learning {grid-template-columns:1fr;width:100%;gap:38px;padding-block:48px}
+ .bt-tools-learning-heading {text-align:left}
+ .pokemon-theme .bt-tools-learning-heading h2 {font-size:38px}
+ .pokemon-theme .bt-tools-learning .bt-token-control {width:100px}
+ .bt-tools-learning .bt-archive-display {max-width:none;gap:24px}
+ .bt-tools-learning .bt-archive-roll {font-size:21px}
+ .bt-tools-learning.bt-archive-cycling .bt-archive-roll {--pitch:112px}
+ .bt-tools-learning .bt-archive-watch {height:auto}
+}
+@media(max-width:480px) {
+ .bt-tools-learning .bt-archive-display {grid-template-columns:1fr}
+ .bt-tools-learning .bt-archive-watch {height:360px}
+ .bt-tools-learning .bt-archive-roll {font-size:22px}
+}
+
+/* One shared heading keeps the two content groups clear. */
+.bt-tools-learning .bt-section-anchor {display:block;height:0}
+.pokemon-theme .bt-tools-learning-heading h2::after {margin:22px auto 0}
+
+/* Both group labels remain plain, without underlines. */
+.bt-tools-learning .bt-bank-heading {margin-bottom:20px}
+.bt-tools-learning .bt-bank-heading::after {
+  content:none; display:none;
+}
+.bt-tools-learning .bt-archive-display {gap:clamp(12px,1.25vw,24px)}
+@media(min-width:801px) {
+  .pokemon-theme .bt-tools-learning.bt-archive-cycling .bt-tech-kit {
+    min-height:clamp(330px,24vw,450px);
+    align-content:center;
+  }
+}
+
+/* Keep the archive group near the right edge, separated from the tool bank. */
+@media(min-width:1101px) {
+ .pokemon-theme .bt-tools-learning {width:calc(100vw - 80px);max-width:1840px;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);column-gap:90px}
+ .bt-tools-learning .bt-tool-bank {max-width:500px;width:100%;justify-self:end}
+ .bt-tools-learning .bt-learning {width:100%;max-width:940px;justify-self:end}
+ .bt-tools-learning .bt-archive-display {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+ .bt-tools-learning .bt-archive-watch {height:min(61svh,610px)}
+ .bt-tools-learning .bt-archive-roll {font-size:clamp(22px,1.45vw,28px)}
+}
+
+@media(min-width:1101px) {
+ .pokemon-theme .bt-tools-learning {align-content:start;padding-top:clamp(52px,8svh,82px)}
+ .pokemon-theme .bt-tools-learning .bt-kit-item .pk-pixel {font-size:11px;white-space:nowrap;overflow-wrap:normal}
+}
+
+/* Center the tool label on the six-dial group. */
+.bt-tools-learning .bt-tool-bank > .bt-bank-heading {text-align:center}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bt-tools-learning[data-entrance] .bt-kit-item,
+  .bt-tools-learning[data-entrance] .bt-archive-watch,
+  .bt-tools-learning[data-entrance] .bt-kit-item > span,
+  .bt-tools-learning[data-entrance] .bt-archive-files {
+    transition: opacity .38s ease-out, translate .44s cubic-bezier(.2,.75,.3,1);
+  }
+  .bt-tools-learning:is([data-entrance="entering"],[data-entrance="open"]) .bt-kit-item > span {
+    transition-delay: calc(.08s + var(--entry-delay, 0ms));
+  }
+  .bt-tools-learning[data-entrance="dormant"] :is(.bt-kit-item,.bt-archive-watch) {
+    opacity: .42; translate: 0 14px;
+  }
+  .bt-tools-learning[data-entrance="dormant"] .bt-kit-item > span,
+  .bt-tools-learning:is([data-entrance="dormant"],[data-entrance="entering"]) .bt-archive-files {
+    opacity: 0; translate: 0 9px;
+  }
+  .bt-tools-learning[data-entrance="dormant"] .bt-token-control * {animation: none !important}
+  .bt-tools-learning[data-entrance="dormant"] .bt-token-control .bt-token-silhouette {opacity: 0 !important}
+  .bt-tools-learning[data-entrance="dormant"] .bt-token-control .bt-token-blade {transition: none}
+  .bt-tools-learning[data-entrance="dormant"] .bt-token-control .bt-token-blade-left {d: path("M14 17H31L54 60 31 103H14Z") !important}
+  .bt-tools-learning[data-entrance="dormant"] .bt-token-control .bt-token-blade-left-inset {d: path("M14 22H27L48 60 27 98H14Z") !important}
+  .bt-tools-learning[data-entrance="dormant"] .bt-token-control .bt-token-blade-right {d: path("M106 17H89L66 60 89 103H106Z") !important}
+  .bt-tools-learning[data-entrance="dormant"] .bt-token-control .bt-token-blade-right-inset {d: path("M106 22H93L72 60 93 98H106Z") !important}
+  .bt-tools-learning[data-entrance="dormant"] .bt-archive-rotor {transition: none}
+  .bt-tools-learning[data-entrance] .bt-token-control {--token-delay: calc(var(--entry-delay, 0ms) - 3s) !important}
+}
