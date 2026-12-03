@@ -9,7 +9,11 @@ The owner is handing this portfolio to a friend for **continued development**, n
 3. Verify `dist/data.js` with Aryan. `sampleContent` is currently `false`; that is a display flag, **not independent evidence that every claim, date, link, or certificate is correct**.
 4. Test the current interactions before editing. Note which changes are data corrections, preference changes, and actual defects.
 5. Change editable source, run prerender and checks, then inspect in a real browser. Avoid replacing the static implementation with a framework just to make small edits.
-6. Push future work without rewriting history. Existing project guidance keeps site work on `backup-2026-11-28`; do not merge into site `main` unless the owner explicitly wants that. Both repositories are private.
+6. Push future work without rewriting history. Existing project guidance keeps site work on `backup-2026-11-28`; do not merge into site `main` unless the owner explicitly wants that. The source website repository is public; the companion reference repository remains private. For Aryan’s own new repository, use docs/ARYAN_CODEX_PROMPT.md to create a fresh main branch and initial snapshot commit rather than importing upstream history.
+
+## Aryan’s repository transfer
+
+Use [docs/ARYAN_CODEX_PROMPT.md](ARYAN_CODEX_PROMPT.md) as the copy-paste prompt. It clones the latest source branch, reads this handoff, asks for Aryan’s empty destination repository and real author identity, creates a clean snapshot with fresh Git history, pushes his main branch and verifies it, then asks Aryan what to change next. Existing source history is not rewritten. All file-level attribution and licenses are preserved.
 
 ## Data verification checklist
 
@@ -165,7 +169,7 @@ Run `npm run prerender`, `npm run check`, and `git diff --check`. The check scri
 
 Publishing is separate from GitHub backup. Deploy `dist/` as the root of a static host. Absolute asset links currently assume domain-root hosting; ordinary project-subpath GitHub Pages hosting needs path adjustments. Do not infer a live deployment URL from a successful Git push.
 
-Keep both repositories private unless the owner requests otherwise. Preserve asset attribution and library licenses. Verify usage permissions before publishing music or franchise artwork; this codebase supplies no blanket license for third-party material.
+The owner requested public visibility for the source website repository on 3 December 2026. The optional companion reference repository remains private. Choose Aryan’s destination visibility according to his instructions. Preserve asset attribution and library licenses. Verify usage permissions before publishing music or franchise artwork; this codebase supplies no blanket license for third-party material.
 
 ## Suggested prompt for the next AI agent
 

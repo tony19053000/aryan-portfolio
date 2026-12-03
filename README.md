@@ -6,6 +6,7 @@ A static personal portfolio with a minimalist view and an animated Ben 10 / Omni
 - **Current handoff/default branch:** `backup-2026-11-28` (the name is historical; it contains the 3 December 2026 work).
 - **Companion reference repository:** https://github.com/tony19053000/aryan-workspace
 - **Detailed continuation and troubleshooting:** [docs/HANDOFF.md](docs/HANDOFF.md)
+- **Aryan’s clone/transfer prompt:** [docs/ARYAN_CODEX_PROMPT.md](docs/ARYAN_CODEX_PROMPT.md)
 
 ## Run locally
 
@@ -25,7 +26,7 @@ Without npm, run:
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
-Both GitHub repositories are private. A friend needs repository access or a copy of the files; this handoff does not change repository visibility or grant collaborator access.
+The website repository is public. The optional companion reference repository remains private and requires access; it is not needed to run the website. Aryan can use [the Codex prompt](docs/ARYAN_CODEX_PROMPT.md) to transfer the current snapshot into his own repository with a fresh Git history.
 
 ## Pages
 
